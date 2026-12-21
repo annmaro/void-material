@@ -1,0 +1,51 @@
+[config]
+
+[templates.dashq]
+input_path = "./templates/dashq.json"
+output_path = "~/.cache/dashq/colors.json"
+
+[templates.mangowc]
+input_path = "./templates/mango-colors.conf"
+output_path = "~/.config/mango/colors.conf"
+post_hook = 'sh -c "[ -n \"$MANGO_INSTANCE_SIGNATURE\" ] && mmsg dispatch reload_config || true"'
+
+[templates.foot]
+input_path = "./templates/foot-colors.ini"
+output_path = "~/.config/foot/colors.ini"
+
+[templates.fuzzel]
+input_path = "./templates/fuzzel-colors.ini"
+output_path = "~/.config/fuzzel/colors.ini"
+
+[templates.fnott]
+input_path = "./templates/fnott.ini"
+output_path = "~/.config/fnott/fnott.ini"
+post_hook = 'sh -c "pgrep -x fnott >/dev/null 2>&1 && (pkill -x fnott; fnott >/dev/null 2>&1 &) || true"'
+
+[templates.gtk3]
+input_path = "./templates/gtk-colors.css"
+output_path = "~/.config/gtk-3.0/colors.css"
+
+[templates.gtk4]
+input_path = "./templates/gtk-colors.css"
+output_path = "~/.config/gtk-4.0/colors.css"
+
+[templates.qt6ct]
+input_path = "./templates/qtct-colors.conf"
+output_path = "~/.config/qt6ct/colors/matugen.conf"
+
+[templates.kvantum_kvconfig]
+input_path = "./templates/kvantum-colors.kvconfig"
+output_path = "~/.config/Kvantum/matugen/matugen.kvconfig"
+
+[templates.kvantum_svg]
+input_path = "./templates/kvantum-colors.svg"
+output_path = "~/.config/Kvantum/matugen/matugen.svg"
+
+[templates.rovr]
+input_path = "./templates/rovr.tcss"
+output_path = "~/.config/rovr/themes/matugen.tcss"
+
+[templates.fastfetch]
+input_path = "./templates/fastfetch.jsonc"
+output_path = "~/.config/fastfetch/config.jsonc"

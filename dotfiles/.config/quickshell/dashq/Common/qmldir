@@ -1,0 +1,7 @@
+module Common
+singleton Paths 1.0 Paths.qml
+singleton SettingsData 1.0 SettingsData.qml
+singleton SessionData 1.0 SessionData.qml
+singleton Anims 1.0 Anims.qml
+singleton Theme 1.0 Theme.qml
+singleton PopupState 1.0 PopupState.qml

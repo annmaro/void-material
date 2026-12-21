@@ -1,0 +1,10 @@
+#!/bin/sh
+# Ported from localadmin/nixri (modules/packages/mango-scripts/nightmode.nix)
+set -eu
+
+if pkill -x wlsunset 2>/dev/null; then
+    notify-send -u low -h string:x-canonical-private-synchronous:wlsunset "Night Mode" "OFF (6500K)"
+else
+    wlsunset -T 3800 -t 3799 &
+    notify-send -u low -h string:x-canonical-private-synchronous:wlsunset "Night Mode" "ON (3800K)"
+fi

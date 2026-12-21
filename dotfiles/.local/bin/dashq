@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+QS_BIN="$(command -v qs || command -v quickshell || true)"
+if [ -z "$QS_BIN" ]; then
+  echo "dashq: quickshell (qs) not found in PATH" >&2
+  exit 1
+fi
+
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+DASHQ_QS_DIR="$XDG_CONFIG_HOME/quickshell/dashq"
+
+case "${1:-}" in
+  lock)
+    if "$QS_BIN" -c dashq ipc call lock lock >/dev/null 2>&1; then
+      exit 0
+    fi
+    if [ -f "$DASHQ_QS_DIR/lock.qml" ]; then
+      exec "$QS_BIN" -p "$DASHQ_QS_DIR/lock.qml"
+    fi
+    echo "dashq lock: dashq is not running and $DASHQ_QS_DIR/lock.qml not found" >&2
+    exit 1
+    ;;
+  ipc)
+    shift
+    exec "$QS_BIN" -c dashq ipc "$@"
+    ;;
+  *)
+    exec "$QS_BIN" -c dashq "$@"
+    ;;
+esac

@@ -1,0 +1,11 @@
+@import url("colors.css");
+
+/* Thunar menubar (File, Edit, View, Go, Bookmarks, Help) */
+.thunar menubar > menuitem {
+    font-size: 16px;
+}
+
+/* Thunar side pane / shortcuts */
+.thunar .shortcuts-pane treeview.view {
+    font-size: 15px;
+}

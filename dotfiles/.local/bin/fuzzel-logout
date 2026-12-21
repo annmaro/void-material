@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+
+LOGOUT_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/fuzzel-logout.ini"
+
+if [ -f "$LOGOUT_CONFIG" ]; then
+    choice="$(
+        printf '%b\n' \
+            "Lock\0icon\x1fsystem-lock-screen" \
+            "Logout\0icon\x1fsystem-log-out" \
+            "Suspend\0icon\x1fsystem-suspend" \
+            "Hibernate\0icon\x1fsystem-suspend-hibernate,system-hibernate" \
+            "Reboot\0icon\x1fsystem-reboot" \
+            "Shutdown\0icon\x1fsystem-shutdown" |
+            fuzzel --dmenu \
+                --config="$LOGOUT_CONFIG" \
+                --prompt="󰐥  " \
+                --placeholder="Power menu..." \
+                --lines=6 \
+                --width=24
+    )" || exit 0
+else
+    choice="$(
+        printf '%b\n' \
+            "Lock\0icon\x1fsystem-lock-screen" \
+            "Logout\0icon\x1fsystem-log-out" \
+            "Suspend\0icon\x1fsystem-suspend" \
+            "Hibernate\0icon\x1fsystem-suspend-hibernate,system-hibernate" \
+            "Reboot\0icon\x1fsystem-reboot" \
+            "Shutdown\0icon\x1fsystem-shutdown" |
+            fuzzel --dmenu \
+                --prompt="󰐥  " \
+                --placeholder="Power menu..." \
+                --lines=6 \
+                --width=24
+    )" || exit 0
+fi
+
+case "$choice" in
+    Lock) exec dashq lock ;;
+    Logout) exec mmsg dispatch quit ;;
+    Suspend) exec loginctl suspend ;;
+    Hibernate) exec loginctl hibernate ;;
+    Reboot) exec loginctl reboot ;;
+    Shutdown) exec loginctl poweroff ;;
+esac

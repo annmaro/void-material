@@ -1,0 +1,4 @@
+#:schema https://raw.githubusercontent.com/NSPC911/rovr/refs/tags/v0.10.3/src/rovr/assets/schema.json
+[theme]
+default = "matugen"
+transparent = false

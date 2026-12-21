@@ -1,0 +1,91 @@
+󱓞 Launch · Terminal    │ Mod + Return           — Open Foot terminal
+󱓞 Launch · Terminal    │ Mod + T                — Open Foot terminal
+󱓞 Launch · Apps        │ Mod + Space            — Open Application Launcher
+󱓞 Launch · Apps        │ Mod + D                — Open Thunar file manager
+󱓞 Launch · Apps        │ Mod + Alt + E          — Open Thunar file manager
+󱓞 Launch · Apps        │ Mod + F                — Open Firefox browser
+󱓞 Launch · Apps        │ Mod + Alt + H          — Open Helium browser
+󱓞 Launch · Apps        │ Mod + Ctrl + T         — Open Tor Browser
+󱓞 Launch · Editor      │ Mod + C                — Open Neovim (Terminal)
+󱓞 Launch · Editor      │ Mod + O                — Toggle Neovim Scratchpad
+󱓞 Launch · Editor      │ Mod + Shift + C        — Open Zed Editor
+󱓞 Launch · AI          │ Mod + A                — Open Antigravity Base App
+󱓞 Launch · AI          │ Mod + Ctrl + A         — Open Antigravity IDE
+󱓞 Launch · System      │ Mod + Shift + B        — Open Btop System Monitor
+󱓞 Launch · System      │ Mod + Shift + Q        — Reload dashq (Quickshell)
+󱓞 Launch · Hints       │ Mod + Ctrl + K         — Toggle Keybindings Cheat Sheet
+󱓞 Launch · Theming     │ Mod + W                — Open Waytrogen Wallpaper Picker
+󱓞 Launch · Theming     │ Mod + F9               — Toggle Night Mode
+󰍹 Windows · Actions    │ Mod + Q                — Close focused window
+󰍹 Windows · Layout     │ Mod + Shift + V        — Toggle floating state
+󰍹 Windows · Size       │ Mod + Shift + M        — Toggle window width preset (full/half)
+󰍹 Windows · Size       │ Mod + Shift + N        — Toggle maximize screen overlay
+󰍹 Windows · Swap       │ Mod + Shift + H        — Swap window left
+󰍹 Windows · Swap       │ Mod + Shift + L        — Swap window right
+󰍹 Windows · Swap       │ Mod + Shift + J        — Swap window down
+󰍹 Windows · Swap       │ Mod + Shift + K        — Swap window up
+󰍹 Windows · Resize     │ Mod + Alt + Left       — Resize window width -50px
+󰍹 Windows · Resize     │ Mod + Alt + Right      — Resize window width +50px
+󰍹 Windows · Resize     │ Mod + Alt + Up         — Resize window height -50px
+󰍹 Windows · Resize     │ Mod + Alt + Down       — Resize window height +50px
+󰍹 Windows · Move       │ Mod + Ctrl + Left      — Move floating window left 50px
+󰍹 Windows · Move       │ Mod + Ctrl + Right     — Move floating window right 50px
+󰍹 Windows · Move       │ Mod + Ctrl + Up        — Move floating window up 50px
+󰍹 Windows · Move       │ Mod + Ctrl + Down      — Move floating window down 50px
+󰍹 Windows · Mouse      │ Mod + Left Click       — Move floating window (drag)
+󰍹 Windows · Mouse      │ Mod + Right Click      — Resize floating window (drag)
+󰕰 Layout · Layouts     │ Mod + N                — Switch next layout
+󰕰 Layout · Layouts     │ Mod + S                — Set scroller layout
+󰕰 Layout · Layouts     │ Mod + Alt + S          — Set vertical scroller layout
+󰕰 Layout · Layouts     │ Mod + Alt + T          — Set tile layout
+󰕰 Layout · Layouts     │ Mod + M                — Set monocle layout
+󰕰 Layout · Modes       │ Mod + Tab              — Toggle overview (occupied)
+󰕰 Layout · Modes       │ Mod + Shift + Tab      — Toggle overview (all)
+󰕰 Layout · Modes       │ Alt + Tab              — Toggle jump mode
+󰕰 Layout · Switcher    │ Alt + `                — Next window (switcher)
+󰕰 Layout · Switcher    │ Alt + Shift + `        — Previous window (switcher)
+󰕰 Layout · Switcher    │ Mod + Alt + `          — Next window across all tags
+󰕰 Layout · Switcher    │ Mod + Alt + Shift + `  — Previous window across all tags
+󰕰 Layout · Overcircle  │ Mod + Alt + J          — Next window (overcircle)
+󰕰 Layout · Overcircle  │ Mod + Alt + Shift + J  — Previous window (overcircle)
+󰕰 Layout · Overcircle  │ Mod + Ctrl + J         — Next window current tag (overcircle)
+󰕰 Layout · Overcircle  │ Mod + Ctrl + Shift + J — Previous window current tag (overcircle)
+󰕰 Layout · Scroller    │ Mod + Ctrl + Alt + H/L/K/J — Stack window left/right/up/down
+󰕰 Layout · Scroller    │ Mod + Alt + 1 / 2 / 3  — Set proportion (0.33 / 0.5 / 1.0)
+󰕰 Layout · Workspaces  │ Mod + [ / Up           — View workspace left
+󰕰 Layout · Workspaces  │ Mod + ] / Down         — View workspace right
+󰕰 Layout · Workspaces  │ Mod + Shift + Left / [ — Move window to workspace left
+󰕰 Layout · Workspaces  │ Mod + Shift + Right / ] — Move window to workspace right
+󰕰 Layout · Workspaces  │ Mod + Shift + Up       — Move window to workspace up
+󰕰 Layout · Workspaces  │ Mod + Shift + Down     — Move window to workspace down
+󰕰 Layout · Focus       │ Mod + H / Left         — Focus column left
+󰕰 Layout · Focus       │ Mod + L / Right        — Focus column right
+󰕰 Layout · Focus       │ Mod + K                — Focus window up
+󰕰 Layout · Focus       │ Mod + J                — Focus window down
+󰕰 Layout · Workspaces  │ Mod + 1 .. 9           — Switch to workspace 1 through 9
+󰕰 Layout · Workspaces  │ Mod + Shift + 1 .. 9   — Move window to workspace 1..9
+󰒓 System · Session     │ Mod + Shift + E        — Toggle Logout Menu (fuzzel)
+󰒓 System · Session     │ Mod + Ctrl + L         — Lock screen (dashq)
+󰒓 System · Config      │ Mod + R                — Reload compositor config
+󰒓 System · Screenshot  │ Print                  — Region screenshot -> annotate in satty
+󰒓 System · Screenshot  │ Shift + Print          — Fullscreen screenshot -> annotate in satty
+󰒓 System · Screenshot  │ Ctrl + Print           — Quick region screenshot to clipboard
+󰒓 System · Recording   │ Mod + Shift + R        — Start/stop screen recording (monitor)
+󰒓 System · Recording   │ Mod + Alt + R          — Start/stop screen recording (area)
+󰒓 System · Recording   │ Mod + Escape           — Stop screen recording
+󰒓 System · Notify      │ Mod + BackSpace        — Dismiss active notification (fnott)
+󰒓 System · Notify      │ Mod + Shift + BackSpace — Dismiss all notifications (fnott)
+󰒓 System · Notify      │ Mod + Alt + N          — Show notification actions (fnott)
+󰒓 System · Bar         │ Mod + Alt + W          — Toggle Weather popup (dashq)
+󰒓 System · Bar         │ Mod + Alt + C          — Toggle Clock popup (dashq)
+󰒓 System · Bar         │ Mod + Alt + M          — Toggle Music popup (dashq)
+󰒓 System · Bar         │ Mod + Alt + D          — Toggle Controls popup (dashq)
+󰒓 System · Bar         │ Mod + Ctrl + B         — Toggle Bar visibility (dashq)
+󰝚 Media · Volume       │ XF86AudioRaiseVolume   — Increase volume 5%
+󰝚 Media · Volume       │ XF86AudioLowerVolume   — Decrease volume 5%
+󰝚 Media · Volume       │ XF86AudioMute          — Toggle audio output mute
+󰝚 Media · Playback     │ XF86AudioPlay          — Play / Pause current media track
+󰝚 Media · Playback     │ XF86AudioNext          — Next track
+󰝚 Media · Playback     │ XF86AudioPrev          — Previous track
+󰝚 Media · Brightness   │ XF86MonBrightnessUp    — Increase screen brightness 5%
+󰝚 Media · Brightness   │ XF86MonBrightnessDown  — Decrease screen brightness 5%

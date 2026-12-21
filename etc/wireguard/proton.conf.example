@@ -1,0 +1,14 @@
+# Copy to /etc/wireguard/proton.conf (chmod 600, owned by root:root)
+# Replace placeholders with values from your Proton VPN WireGuard config.
+
+[Interface]
+# Key for <device-name>
+PrivateKey = <YOUR_PRIVATE_KEY>
+Address = 10.2.0.2/32
+DNS = 10.2.0.1
+
+[Peer]
+# <server-name>
+PublicKey = <SERVER_PUBLIC_KEY>
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = <SERVER_IP>:51820

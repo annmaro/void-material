@@ -1,0 +1,9 @@
+# Custom / void-packages (xbps-src) packages (one per line)
+# No non-official xbps-src packages are currently installed.
+# Official Void repos (including void-repo-nonfree) cover all packages in packages.txt.
+#
+# Built from source outside XBPS:
+#   - zen-kernel (https://github.com/zen-kernel/zen-kernel.git, branch 7.3/main, v7.3.10)
+#   - awww (/usr/local/bin/awww, /usr/local/bin/awww-daemon)
+#   - gslapper (/usr/local/bin/gslapper, /usr/local/bin/gslapper-holder)
+#   - waytrogen (/usr/local/bin/waytrogen)

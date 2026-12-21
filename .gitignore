@@ -1,0 +1,15 @@
+# Editor & OS junk
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backups & logs
+*.bak
+*.log
+*.tmp
+
+# Secrets / local state (never commit)
+*.key
+*.pem
+.env

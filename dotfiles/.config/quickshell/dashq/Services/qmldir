@@ -1,0 +1,4 @@
+module Services
+singleton MatugenService 1.0 MatugenService.qml
+singleton NotificationService 1.0 NotificationService.qml
+singleton WeatherService 1.0 WeatherService.qml

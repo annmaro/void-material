@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+KEYBINDS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/keybinds.txt"
+
+if [ ! -f "$KEYBINDS_FILE" ]; then
+    echo "Error: keybinds file not found at $KEYBINDS_FILE" >&2
+    exit 1
+fi
+
+exec fuzzel --dmenu \
+    --prompt="󰌌  " \
+    --placeholder="Search keybindings..." \
+    --width=85 \
+    --lines=18 \
+    --no-icons \
+    < "$KEYBINDS_FILE" >/dev/null || true

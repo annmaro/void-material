@@ -1,0 +1,5 @@
+module Bar
+singleton BarMetrics 1.0 BarMetrics.qml
+Bar 1.0 Bar.qml
+BarWindow 1.0 BarWindow.qml
+BarPill 1.0 BarPill.qml

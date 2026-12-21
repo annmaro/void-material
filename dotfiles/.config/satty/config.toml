@@ -1,0 +1,15 @@
+[general]
+# Start Satty in fullscreen mode for easy region annotation
+fullscreen = false
+# Exit Satty automatically after copying or saving
+early-exit = true
+# Default corner roundness for rectangles/highlights
+corner-roundness = 8
+# Initial drawing tool: pointer, crop, line, arrow, rectangle, text, marker, blur, brush
+initial-tool = "brush"
+# Command to run when saving to clipboard
+copy-command = "wl-copy"
+# Where screenshots are saved when you hit Save (Ctrl+S)
+output-filename = "~/Pictures/Screenshots/satty-%Y-%m-%d_%H-%M-%S.png"
+# Hide toolbars until needed (optional)
+action-on-enter = "save-to-clipboard"

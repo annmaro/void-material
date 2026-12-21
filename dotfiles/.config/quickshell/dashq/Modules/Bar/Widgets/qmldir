@@ -1,0 +1,14 @@
+module Widgets
+Workspaces 1.0 Workspaces.qml
+FocusedApp 1.0 FocusedApp.qml
+Clock 1.0 Clock.qml
+Media 1.0 Media.qml
+Network 1.0 Network.qml
+Audio 1.0 Audio.qml
+Brightness 1.0 Brightness.qml
+Controls 1.0 Controls.qml
+SysInfo 1.0 SysInfo.qml
+Weather 1.0 Weather.qml
+Battery 1.0 Battery.qml
+SystemTray 1.0 SystemTray.qml
+Notifications 1.0 Notifications.qml
