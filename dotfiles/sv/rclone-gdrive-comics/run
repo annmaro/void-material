@@ -1,0 +1,21 @@
+#!/bin/sh
+exec 2>&1
+
+until ping -c1 -W1 1.1.1.1 >/dev/null 2>&1; do
+    sleep 2
+done
+
+mkdir -p "$HOME/Cloud/Comics"
+fusermount3 -u "$HOME/Cloud/Comics" 2>/dev/null || true
+
+exec rclone mount mydrive: "$HOME/Cloud/Comics" \
+    --vfs-cache-mode full \
+    --vfs-cache-max-size 15G \
+    --vfs-cache-max-age 24h \
+    --vfs-read-chunk-size 32M \
+    --vfs-read-chunk-size-limit 512M \
+    --vfs-read-ahead 128M \
+    --buffer-size 32M \
+    --dir-cache-time 96h \
+    --poll-interval 1m \
+    --umask 0022

@@ -1,0 +1,17 @@
+#!/bin/sh
+exec 2>&1
+
+until ping -c1 -W1 1.1.1.1 >/dev/null 2>&1; do
+    sleep 2
+done
+
+mkdir -p "$HOME/Cloud/Passwords"
+fusermount3 -u "$HOME/Cloud/Passwords" 2>/dev/null || true
+
+exec rclone mount mydrive:Backups/KeePassXC "$HOME/Cloud/Passwords" \
+    --vfs-cache-mode full \
+    --vfs-cache-max-size 1G \
+    --vfs-cache-max-age 24h \
+    --dir-cache-time 96h \
+    --poll-interval 1m \
+    --umask 0077
