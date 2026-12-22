@@ -50,7 +50,7 @@ var DEFAULT_BAR_CONFIG = {
     pillRadius: 999,
     leftWidgets: ["workspaces", "focusedApp"],
     centerWidgets: ["clock"],
-    rightWidgets: ["weather", "sysinfo", "media", "network", "controls", "battery", "systemTray", "notifications"]
+    rightWidgets: ["weather", "sysinfo", "media", "network", "battery", "controls", "systemTray", "notifications"]
 };
 
 var DEFAULT_WEATHER_CONFIG = {

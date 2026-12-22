@@ -1,6 +1,7 @@
 ImageMagick
 Thunar
 Vulkan-Tools
+age
 android-tools
 avahi
 base-devel
@@ -31,6 +32,7 @@ flatpak
 flex
 foot
 forkstat
+fuse3
 fuzzel
 fzf
 git
@@ -78,6 +80,7 @@ qbittorrent
 qbittorrent-cli
 qemu
 quickshell
+rclone
 ripgrep
 seahorse
 slurp
