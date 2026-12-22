@@ -1,0 +1,11 @@
+*.o
+*.out
+*.result
+result
+.env
+*.env
+.DS_Store
+Thumbs.db
+*~
+*.swp
+local
