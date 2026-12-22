@@ -13,3 +13,8 @@
 *.key
 *.pem
 .env
+keys.txt
+dotfiles/.config/git/local
+dotfiles/.config/age/keys.txt
+dotfiles/.config/rclone/rclone.conf
+supervise/
