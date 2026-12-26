@@ -8,10 +8,31 @@ import "./Services"
 import "./Modules/Bar"
 import "./Modules/Popups"
 import "./Modules/Lock"
+import "./Modules/Settings" as Settings
 import "./dash-polkit" as Polkit
 
 ShellRoot {
     id: root
+
+    property string settingsInitialPage: "appearance"
+    readonly property var validSettingsPages: ["appearance", "bar", "weather", "lock", "plugins", "about"]
+
+    function openSettings(page) {
+        if (page) {
+            const key = String(page).trim().toLowerCase();
+            if (validSettingsPages.indexOf(key) >= 0)
+                settingsInitialPage = key;
+        }
+        settingsLoader.active = true;
+    }
+
+    function closeSettings() {
+        settingsLoader.active = false;
+    }
+
+    function toggleSettings() {
+        settingsLoader.active = !settingsLoader.active;
+    }
 
     Component.onCompleted: {
         // Pre-warm SystemTray and MatugenService at root level (mirrors dux-shell shell.qml).
@@ -42,6 +63,24 @@ ShellRoot {
         id: lockScreen
     }
 
+    // Lazy-loaded settings window (unloaded when closed)
+    LazyLoader {
+        id: settingsLoader
+        active: false
+
+        component: Settings.SettingsWindow {
+            initialPage: root.settingsInitialPage
+            onClosed: settingsLoader.active = false
+        }
+    }
+
+    Connections {
+        target: PopupState
+        function onSettingsOpenRequested(page) {
+            root.openSettings(page);
+        }
+    }
+
     function setMonitorsAwake(awake) {
         const cmd = awake ? "wakeup_monitor" : "sleep_monitor";
         const screens = Quickshell.screens;
@@ -53,10 +92,10 @@ ShellRoot {
         }
     }
 
-    // Idle timers: 10 min lock (600s), 15 min screen off (900s)
+    // Idle timers driven by SettingsData.lock
     IdleMonitor {
         id: idleLockMonitor
-        timeout: 600
+        timeout: Math.max(30, SettingsData.lock?.idleLockSeconds ?? 600)
         respectInhibitors: true
         onIsIdleChanged: {
             if (isIdle && !lockScreen.locked) {
@@ -67,7 +106,7 @@ ShellRoot {
 
     IdleMonitor {
         id: idleScreenOffMonitor
-        timeout: 900
+        timeout: Math.max(30, SettingsData.lock?.idleScreenOffSeconds ?? 900)
         respectInhibitors: true
         onIsIdleChanged: {
             if (isIdle) {
@@ -82,7 +121,7 @@ ShellRoot {
     // browser/video tab behind the lock screen can't keep the display awake.
     IdleMonitor {
         id: lockedScreenOffMonitor
-        timeout: 900
+        timeout: Math.max(30, SettingsData.lock?.idleScreenOffSeconds ?? 900)
         respectInhibitors: false
         enabled: lockScreen.locked
         onIsIdleChanged: {
@@ -156,6 +195,33 @@ ShellRoot {
 
         function status(): string {
             return lockScreen.locked ? "locked" : "unlocked";
+        }
+    }
+
+    IpcHandler {
+        target: "settings"
+
+        function toggle(): string {
+            root.toggleSettings();
+            return settingsLoader.active ? "open" : "closed";
+        }
+
+        function open(): string {
+            root.openSettings("");
+            return "open";
+        }
+
+        function close(): string {
+            root.closeSettings();
+            return "closed";
+        }
+
+        function openPage(page: string): string {
+            const key = String(page || "").trim().toLowerCase();
+            if (root.validSettingsPages.indexOf(key) < 0)
+                return "invalid";
+            root.openSettings(key);
+            return key;
         }
     }
 }

@@ -12,6 +12,13 @@ Singleton {
     property int openDelayMs: 120
     property int closeDelayMs: 240
 
+    signal settingsOpenRequested(string page)
+
+    function requestSettings(page) {
+        close();
+        settingsOpenRequested(page || "");
+    }
+
     function setAnchorX(name, centerX) {
         const key = String(name || "").trim();
         if (!key)

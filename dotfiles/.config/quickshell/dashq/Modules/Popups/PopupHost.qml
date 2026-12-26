@@ -31,6 +31,7 @@ Item {
     }
 
     CalendarPopup {}
+    MediaPopup {}
     WeatherPopup {}
     ControlsPopup {}
     NotificationsPopup {}

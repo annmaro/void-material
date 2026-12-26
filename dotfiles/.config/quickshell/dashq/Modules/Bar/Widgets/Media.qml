@@ -29,10 +29,12 @@ BarPill {
 
     shown: player !== null && trackLabel.length > 0
     interactive: true
-    active: player ? player.isPlaying : false
+    active: PopupState.activePopup === "media" || (player ? player.isPlaying : false)
     hovered: mouse.containsMouse
 
     Text {
+        anchors.verticalCenter: parent.verticalCenter
+        verticalAlignment: Text.AlignVCenter
         text: root.player && root.player.isPlaying ? "󰏤" : "󰐊"
         color: root.active ? Theme.primary : Theme.surfaceVariantText
         font.family: Theme.fontMono
@@ -40,6 +42,8 @@ BarPill {
     }
 
     Text {
+        anchors.verticalCenter: parent.verticalCenter
+        verticalAlignment: Text.AlignVCenter
         text: root.trackLabel
         color: Theme.surfaceText
         font.family: Theme.fontSans
@@ -50,14 +54,31 @@ BarPill {
         width: Math.min(implicitWidth, 180)
     }
 
+    function updateAnchor() {
+        const pos = root.mapToItem(null, 0, 0);
+        const offsetX = BarMetrics.floating ? BarMetrics.outerMargin : 0;
+        PopupState.setAnchorX("media", pos.x + offsetX + root.width / 2);
+    }
+
     overlay: MouseArea {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            if (root.player && root.player.canTogglePlaying)
-                root.player.togglePlaying();
+        onEntered: {
+            root.updateAnchor();
+            PopupState.hoverEnterPill("media");
+        }
+        onExited: PopupState.hoverLeavePill("media")
+        onClicked: (event) => {
+            if (event.button === Qt.MiddleButton) {
+                if (root.player && root.player.canTogglePlaying)
+                    root.player.togglePlaying();
+                return;
+            }
+            root.updateAnchor();
+            PopupState.togglePin("media");
         }
         onWheel: (wheel) => {
             if (!root.player)

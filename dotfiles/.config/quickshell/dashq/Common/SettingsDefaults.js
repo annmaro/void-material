@@ -41,6 +41,31 @@ var DENSITY_PRESETS = {
     }
 };
 
+var MOTION_PRESETS = [
+    { value: -1, label: "Off" },
+    { value: 0, label: "0.5×" },
+    { value: 1, label: "0.75×" },
+    { value: 2, label: "1.0×" },
+    { value: 3, label: "1.5×" },
+    { value: 4, label: "2.0×" }
+];
+
+var ALL_BAR_WIDGETS = [
+    { id: "workspaces", label: "Workspaces", description: "Tag indicators and switcher" },
+    { id: "focusedApp", label: "Focused App", description: "Active window title" },
+    { id: "clock", label: "Clock", description: "Date and time pill" },
+    { id: "media", label: "Media", description: "MPRIS now-playing controls" },
+    { id: "weather", label: "Weather", description: "Current conditions and temperature" },
+    { id: "sysinfo", label: "System Info", description: "CPU and memory usage" },
+    { id: "network", label: "Network", description: "Connectivity status" },
+    { id: "audio", label: "Audio", description: "Standalone volume pill" },
+    { id: "brightness", label: "Brightness", description: "Standalone backlight pill" },
+    { id: "battery", label: "Battery", description: "Battery charge level" },
+    { id: "controls", label: "Controls", description: "Combined brightness & volume pill" },
+    { id: "systemTray", label: "System Tray", description: "StatusNotifier tray icons" },
+    { id: "notifications", label: "Notifications", description: "Notification bell and counter" }
+];
+
 var DEFAULT_BAR_CONFIG = {
     position: "top",
     floating: true,
@@ -48,9 +73,10 @@ var DEFAULT_BAR_CONFIG = {
     opacity: 0.92,
     borderWidth: 1,
     pillRadius: 999,
+    clockFormat: "ddd, d MMM  HH:mm",
     leftWidgets: ["workspaces", "focusedApp"],
-    centerWidgets: ["clock"],
-    rightWidgets: ["weather", "sysinfo", "media", "network", "battery", "controls", "systemTray", "notifications"]
+    centerWidgets: ["clock", "media"],
+    rightWidgets: ["weather", "sysinfo", "network", "battery", "controls", "systemTray", "notifications"]
 };
 
 var DEFAULT_WEATHER_CONFIG = {
@@ -117,4 +143,22 @@ function mergeLockConfig(raw) {
             out[key] = raw[key];
     }
     return out;
+}
+
+function defaultValueFor(section, key) {
+    if (section === "bar")
+        return DEFAULT_BAR_CONFIG[key];
+    if (section === "weather")
+        return DEFAULT_WEATHER_CONFIG[key];
+    if (section === "lock")
+        return DEFAULT_LOCK_CONFIG[key];
+    return DEFAULT_SETTINGS[key];
+}
+
+function valuesEqual(a, b) {
+    if (a === b)
+        return true;
+    if (typeof a === "object" || typeof b === "object")
+        return JSON.stringify(a) === JSON.stringify(b);
+    return false;
 }

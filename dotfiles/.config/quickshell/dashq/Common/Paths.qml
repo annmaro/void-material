@@ -18,6 +18,7 @@ Singleton {
     readonly property string settingsPath: `${dashqConfigDir}/settings.json`
     readonly property string sessionPath: `${dashqStateDir}/session.json`
     readonly property string colorsPath: `${dashqCacheDir}/colors.json`
+    readonly property string pluginsDir: `${dashqConfigDir}/plugins`
 
     readonly property string shellDir: strip(Qt.resolvedUrl(".."))
     readonly property string matugenConfigPath: `${shellDir}/matugen/config.toml`
@@ -40,7 +41,7 @@ Singleton {
     }
 
     function ensureDirs() {
-        Quickshell.execDetached(["mkdir", "-p", dashqConfigDir, dashqStateDir, dashqCacheDir]);
+        Quickshell.execDetached(["mkdir", "-p", dashqConfigDir, dashqStateDir, dashqCacheDir, pluginsDir]);
     }
 
     Component.onCompleted: ensureDirs()

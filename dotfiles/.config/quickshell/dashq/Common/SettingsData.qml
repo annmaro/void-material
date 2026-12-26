@@ -18,29 +18,126 @@ Singleton {
     property string fallbackTheme: Defaults.DEFAULT_SETTINGS.fallbackTheme
     property string fontSans: Defaults.DEFAULT_SETTINGS.fontSans
     property string fontMono: Defaults.DEFAULT_SETTINGS.fontMono
+    property var enabledPlugins: []
 
     property bool _loading: false
+    property string _lastSavedText: ""
     readonly property var density: Defaults.densityValues(bar?.density ?? "comfortable")
+
+    function _clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+    }
 
     function setDensity(level) {
         if (Defaults.DENSITY_LEVELS.indexOf(level) < 0)
             return false;
-        const next = JSON.parse(JSON.stringify(bar));
-        next.density = level;
-        bar = next;
-        save();
+        setBar("density", level);
         return true;
     }
 
     function setFloating(enabled) {
-        const next = JSON.parse(JSON.stringify(bar));
-        next.floating = !!enabled;
-        bar = next;
+        setBar("floating", !!enabled);
+    }
+
+    function setPluginEnabled(name, enabled) {
+        const key = String(name || "").trim();
+        if (!key)
+            return;
+        const next = (Array.isArray(enabledPlugins) ? enabledPlugins : []).filter(item => item !== key);
+        if (enabled)
+            next.push(key);
+        enabledPlugins = next;
         save();
+    }
+
+    function isPluginEnabled(name) {
+        const key = String(name || "").trim();
+        return Array.isArray(enabledPlugins) && enabledPlugins.indexOf(key) >= 0;
+    }
+
+    function setBar(key, value) {
+        const next = _clone(bar);
+        next[key] = value;
+        bar = next;
+        scheduleSave();
+    }
+
+    function resetBar(key) {
+        setBar(key, _clone(Defaults.defaultValueFor("bar", key)));
+    }
+
+    function setWeather(key, value) {
+        const next = _clone(weather);
+        next[key] = value;
+        weather = next;
+        scheduleSave();
+    }
+
+    function resetWeather(key) {
+        setWeather(key, _clone(Defaults.defaultValueFor("weather", key)));
+    }
+
+    function setLock(key, value) {
+        const next = _clone(lock);
+        next[key] = value;
+        lock = next;
+        scheduleSave();
+    }
+
+    function resetLock(key) {
+        setLock(key, _clone(Defaults.defaultValueFor("lock", key)));
+    }
+
+    function setRoot(key, value) {
+        if (key === "motionDuration")
+            motionDuration = value;
+        else if (key === "animationEffect")
+            animationEffect = String(value);
+        else if (key === "matugenEnabled")
+            matugenEnabled = !!value;
+        else if (key === "fallbackTheme")
+            fallbackTheme = String(value);
+        else if (key === "fontSans")
+            fontSans = String(value);
+        else if (key === "fontMono")
+            fontMono = String(value);
+        else
+            return;
+        scheduleSave();
+    }
+
+    function resetRoot(key) {
+        setRoot(key, Defaults.defaultValueFor("root", key));
+    }
+
+    function resetSection(section) {
+        if (section === "bar") {
+            bar = _clone(Defaults.DEFAULT_BAR_CONFIG);
+        } else if (section === "weather") {
+            weather = _clone(Defaults.DEFAULT_WEATHER_CONFIG);
+        } else if (section === "lock") {
+            lock = _clone(Defaults.DEFAULT_LOCK_CONFIG);
+        } else if (section === "appearance") {
+            motionDuration = Defaults.DEFAULT_SETTINGS.motionDuration;
+            animationEffect = Defaults.DEFAULT_SETTINGS.animationEffect;
+            matugenEnabled = Defaults.DEFAULT_SETTINGS.matugenEnabled;
+            fallbackTheme = Defaults.DEFAULT_SETTINGS.fallbackTheme;
+            fontSans = Defaults.DEFAULT_SETTINGS.fontSans;
+            fontMono = Defaults.DEFAULT_SETTINGS.fontMono;
+        } else {
+            return;
+        }
+        save();
+    }
+
+    function isDefault(section, key, currentValue) {
+        return Defaults.valuesEqual(currentValue, Defaults.defaultValueFor(section, key));
     }
 
     function applyJson(rawText) {
         if (!rawText || rawText.trim().length === 0)
+            return;
+        if (rawText === _lastSavedText)
             return;
         _loading = true;
         try {
@@ -65,6 +162,8 @@ Singleton {
                 fontSans = String(parsed.fontSans);
             if (parsed.fontMono !== undefined)
                 fontMono = String(parsed.fontMono);
+            if (Array.isArray(parsed.enabledPlugins))
+                enabledPlugins = parsed.enabledPlugins.map(item => String(item));
         } catch (e) {
             console.warn("dashq SettingsData: failed to parse settings.json:", e);
         } finally {
@@ -83,15 +182,38 @@ Singleton {
             matugenEnabled: matugenEnabled,
             fallbackTheme: fallbackTheme,
             fontSans: fontSans,
-            fontMono: fontMono
+            fontMono: fontMono,
+            enabledPlugins: enabledPlugins
         }, null, 2) + "\n";
     }
 
-    function save() {
+    function scheduleSave() {
         if (_loading)
             return;
+        saveTimer.restart();
+    }
+
+    function flushSave() {
+        if (_loading)
+            return;
+        const text = serialize();
+        if (text === _lastSavedText)
+            return;
+        _lastSavedText = text;
         Paths.ensureDirs();
-        settingsFile.setText(serialize());
+        settingsFile.setText(text);
+    }
+
+    function save() {
+        saveTimer.stop();
+        flushSave();
+    }
+
+    Timer {
+        id: saveTimer
+        interval: 250
+        repeat: false
+        onTriggered: root.flushSave()
     }
 
     FileView {

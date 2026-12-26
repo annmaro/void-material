@@ -343,6 +343,51 @@ PanelWindow {
                     }
                 }
             }
+
+            Rectangle {
+                width: parent.width
+                height: 1
+                color: Theme.borderSubtle
+            }
+
+            Rectangle {
+                width: parent.width
+                height: 30
+                radius: Theme.radiusS
+                color: settingsMouse.containsMouse ? Theme.surfaceContainerHigh : Theme.surfaceContainerLow
+                border.width: 1
+                border.color: Theme.borderSubtle
+
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "󰒓"
+                        color: Theme.primary
+                        font.family: Theme.fontMono
+                        font.pixelSize: 13
+                    }
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "dashq Settings"
+                        color: Theme.surfaceText
+                        font.family: Theme.fontSans
+                        font.pixelSize: 12
+                        font.weight: Font.Medium
+                    }
+                }
+
+                MouseArea {
+                    id: settingsMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: PopupState.requestSettings("appearance")
+                }
+            }
         }
     }
 }

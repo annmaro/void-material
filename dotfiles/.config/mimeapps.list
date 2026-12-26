@@ -3,3 +3,5 @@ x-scheme-handler/antigravity=antigravity-app.desktop
 
 [Added Associations]
 x-scheme-handler/antigravity=antigravity-app.desktop;
+image/jpeg=org.nomacs.ImageLounge.desktop;
+image/png=org.nomacs.ImageLounge.desktop;

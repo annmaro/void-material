@@ -31,6 +31,13 @@ if status is-interactive
     abbr -a list-windows "mmsg get all-clients | jq '.clients[] | {\"id\": .id, \"app\": (.appid // \"Unknown\"), \"title\": .title}'"
     abbr -a list-monitors "mmsg get all-monitors | jq '.monitors[] | {\"name\": .name, \"active\": .active, \"layout\": .layout_symbol}'"
     abbr -a list-layers "mmsg get all-layers | jq '.layers[] | {\"name\": .name, \"layer\": .layer, \"monitor\": .monitor}'"
+    
+    # Void helpers 
+    abbr -a update-apps 'sudo xbps-install -Su && uv tool upgrade --all && update-helium && flatpak update'
+    abbr -a xs 'sudo xbps-install -S'
+    abbr -a xql 'xbps-query -l | grep -i'
+    abbr -a xq  'xbps-query'
+    abbr -a xr  'sudo xbps-remove'
 
     # Optional integrations (matching nixri modules/home/dev/terminal.nix)
     if command -q starship

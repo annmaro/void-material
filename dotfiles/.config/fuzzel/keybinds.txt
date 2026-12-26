@@ -80,6 +80,7 @@
 󰒓 System · Bar         │ Mod + Alt + C          — Toggle Clock popup (dashq)
 󰒓 System · Bar         │ Mod + Alt + M          — Toggle Music popup (dashq)
 󰒓 System · Bar         │ Mod + Alt + D          — Toggle Controls popup (dashq)
+󰒓 System · Bar         │ Mod + Ctrl + S         — Toggle Settings GUI (dashq)
 󰒓 System · Bar         │ Mod + Ctrl + B         — Toggle Bar visibility (dashq)
 󰝚 Media · Volume       │ XF86AudioRaiseVolume   — Increase volume 5%
 󰝚 Media · Volume       │ XF86AudioLowerVolume   — Decrease volume 5%
