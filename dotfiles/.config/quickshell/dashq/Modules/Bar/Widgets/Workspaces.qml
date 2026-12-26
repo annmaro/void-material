@@ -75,40 +75,40 @@ BarPill {
     Repeater {
         model: root.tagCount
 
-        delegate: Rectangle {
+        delegate: Item {
             required property int index
             readonly property int tagId: index + 1
             readonly property bool isActive: root.activeTag === tagId
             readonly property bool isOccupied: !!root.occupiedTags[tagId]
 
-            width: isActive ? 26 : 10
-            height: 10
-            radius: Theme.pillRadius
+            width: Math.max(18, tagLabel.implicitWidth + 8)
+            height: BarMetrics.barHeight
             anchors.verticalCenter: parent.verticalCenter
-            color: {
-                if (isActive)
-                    return Theme.primary;
-                if (isOccupied)
-                    return Theme.surfaceVariantText;
-                return Theme.withAlpha(Theme.outline, 0.45);
-            }
 
-            Behavior on width {
-                NumberAnimation {
-                    duration: Anims.fastSpatialMs
-                    easing.type: Easing.BezierSpline
-                    easing.bezierCurve: Anims.curves.fastSpatial
+            Text {
+                id: tagLabel
+                anchors.centerIn: parent
+                text: String(parent.tagId)
+                color: {
+                    if (parent.isActive)
+                        return Theme.surfaceText;
+                    if (parent.isOccupied)
+                        return Theme.surfaceVariantText;
+                    return Theme.withAlpha(Theme.outline, 0.50);
                 }
-            }
-            Behavior on color {
-                ColorAnimation { duration: Anims.fastEffectsMs }
+                font.family: Theme.fontMono
+                font.pixelSize: BarMetrics.widgetFontSize
+                font.weight: parent.isActive ? Font.Bold : Font.Normal
+
+                Behavior on color {
+                    ColorAnimation { duration: Anims.fastEffectsMs }
+                }
             }
 
             MouseArea {
                 anchors.fill: parent
-                anchors.margins: -4
                 cursorShape: Qt.PointingHandCursor
-                onClicked: root.switchTag(tagId)
+                onClicked: root.switchTag(parent.tagId)
             }
         }
     }

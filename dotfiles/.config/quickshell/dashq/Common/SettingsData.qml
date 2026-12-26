@@ -15,6 +15,7 @@ Singleton {
     property int motionDuration: Defaults.DEFAULT_SETTINGS.motionDuration
     property string animationEffect: Defaults.DEFAULT_SETTINGS.animationEffect
     property bool matugenEnabled: Defaults.DEFAULT_SETTINGS.matugenEnabled
+    property string matugenScheme: Defaults.DEFAULT_SETTINGS.matugenScheme
     property string fallbackTheme: Defaults.DEFAULT_SETTINGS.fallbackTheme
     property string fontSans: Defaults.DEFAULT_SETTINGS.fontSans
     property string fontMono: Defaults.DEFAULT_SETTINGS.fontMono
@@ -95,6 +96,8 @@ Singleton {
             animationEffect = String(value);
         else if (key === "matugenEnabled")
             matugenEnabled = !!value;
+        else if (key === "matugenScheme")
+            matugenScheme = String(value);
         else if (key === "fallbackTheme")
             fallbackTheme = String(value);
         else if (key === "fontSans")
@@ -121,6 +124,7 @@ Singleton {
             motionDuration = Defaults.DEFAULT_SETTINGS.motionDuration;
             animationEffect = Defaults.DEFAULT_SETTINGS.animationEffect;
             matugenEnabled = Defaults.DEFAULT_SETTINGS.matugenEnabled;
+            matugenScheme = Defaults.DEFAULT_SETTINGS.matugenScheme;
             fallbackTheme = Defaults.DEFAULT_SETTINGS.fallbackTheme;
             fontSans = Defaults.DEFAULT_SETTINGS.fontSans;
             fontMono = Defaults.DEFAULT_SETTINGS.fontMono;
@@ -140,12 +144,27 @@ Singleton {
         if (rawText === _lastSavedText)
             return;
         _loading = true;
+        let needsMigrationSave = false;
         try {
             const parsed = JSON.parse(rawText);
+            const loadedVersion = parsed.configVersion ?? 1;
             if (parsed.configVersion !== undefined)
                 configVersion = parsed.configVersion;
-            if (parsed.bar !== undefined)
-                bar = Defaults.mergeBarConfig(parsed.bar);
+            if (parsed.bar !== undefined) {
+                const mergedBar = Defaults.mergeBarConfig(parsed.bar);
+                if (loadedVersion < 2) {
+                    mergedBar.floating = false;
+                    mergedBar.opacity = 0.75;
+                    mergedBar.widgetOpacity = 0.75;
+                    mergedBar.popupOpacity = 0.75;
+                    mergedBar.borderWidth = 0;
+                    mergedBar.pillRadius = 0;
+                    mergedBar.clockFormat = "HH:mm ddd d MMM";
+                    configVersion = 2;
+                    needsMigrationSave = true;
+                }
+                bar = mergedBar;
+            }
             if (parsed.weather !== undefined)
                 weather = Defaults.mergeWeatherConfig(parsed.weather);
             if (parsed.lock !== undefined)
@@ -156,6 +175,8 @@ Singleton {
                 animationEffect = String(parsed.animationEffect);
             if (parsed.matugenEnabled !== undefined)
                 matugenEnabled = !!parsed.matugenEnabled;
+            if (parsed.matugenScheme !== undefined)
+                matugenScheme = String(parsed.matugenScheme);
             if (parsed.fallbackTheme !== undefined)
                 fallbackTheme = String(parsed.fallbackTheme);
             if (parsed.fontSans !== undefined)
@@ -168,6 +189,8 @@ Singleton {
             console.warn("dashq SettingsData: failed to parse settings.json:", e);
         } finally {
             _loading = false;
+            if (needsMigrationSave)
+                scheduleSave();
         }
     }
 
@@ -180,6 +203,7 @@ Singleton {
             motionDuration: motionDuration,
             animationEffect: animationEffect,
             matugenEnabled: matugenEnabled,
+            matugenScheme: matugenScheme,
             fallbackTheme: fallbackTheme,
             fontSans: fontSans,
             fontMono: fontMono,

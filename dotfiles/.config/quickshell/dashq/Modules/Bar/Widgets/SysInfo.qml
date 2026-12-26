@@ -93,7 +93,7 @@ BarPill {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             verticalAlignment: Text.AlignVCenter
-            text: "󰻠"
+            text: "󰍛"
             color: root.cpuPct >= 85 ? Theme.error : Theme.primary
             font.family: Theme.fontMono
             font.pixelSize: BarMetrics.iconSize
@@ -103,10 +103,19 @@ BarPill {
             verticalAlignment: Text.AlignVCenter
             text: `${root.cpuPct}%`
             color: root.cpuPct >= 85 ? Theme.error : Theme.surfaceText
-            font.family: Theme.fontSans
+            font.family: Theme.fontMono
             font.pixelSize: BarMetrics.widgetFontSize
             font.weight: Font.Medium
         }
+    }
+
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        verticalAlignment: Text.AlignVCenter
+        text: "/"
+        color: BarMetrics.separatorColor
+        font.family: Theme.fontMono
+        font.pixelSize: BarMetrics.widgetFontSize
     }
 
     // RAM usage
@@ -117,7 +126,7 @@ BarPill {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             verticalAlignment: Text.AlignVCenter
-            text: "󰍛"
+            text: "󰓅"
             color: root.ramPct >= 85 ? Theme.error : Theme.primary
             font.family: Theme.fontMono
             font.pixelSize: BarMetrics.iconSize
@@ -127,10 +136,20 @@ BarPill {
             verticalAlignment: Text.AlignVCenter
             text: `${root.ramPct}%`
             color: root.ramPct >= 85 ? Theme.error : Theme.surfaceText
-            font.family: Theme.fontSans
+            font.family: Theme.fontMono
             font.pixelSize: BarMetrics.widgetFontSize
             font.weight: Font.Medium
         }
+    }
+
+    Text {
+        visible: root.cpuTemp >= 0
+        anchors.verticalCenter: parent.verticalCenter
+        verticalAlignment: Text.AlignVCenter
+        text: "/"
+        color: BarMetrics.separatorColor
+        font.family: Theme.fontMono
+        font.pixelSize: BarMetrics.widgetFontSize
     }
 
     // CPU temperature
@@ -152,7 +171,7 @@ BarPill {
             verticalAlignment: Text.AlignVCenter
             text: `${root.cpuTemp}°C`
             color: root.cpuTemp >= 80 ? Theme.error : Theme.surfaceText
-            font.family: Theme.fontSans
+            font.family: Theme.fontMono
             font.pixelSize: BarMetrics.widgetFontSize
             font.weight: Font.Medium
         }

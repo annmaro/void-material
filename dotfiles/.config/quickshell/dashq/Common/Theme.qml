@@ -31,7 +31,11 @@ Singleton {
 
     // Material 3 semantic palette tokens
     readonly property color background: _token("background", "background")
+    readonly property color backgroundText: _token("on_background", "onBackground")
     readonly property color surface: _token("surface", "surface")
+    readonly property color surfaceDim: _token("surface_dim", "surfaceDim")
+    readonly property color surfaceBright: _token("surface_bright", "surfaceBright")
+    readonly property color surfaceContainerLowest: _token("surface_container_lowest", "surfaceContainerLowest")
     readonly property color surfaceContainerLow: _token("surface_container_low", "surfaceContainerLow")
     readonly property color surfaceContainer: _token("surface_container", "surfaceContainer")
     readonly property color surfaceContainerHigh: _token("surface_container_high", "surfaceContainerHigh")
@@ -43,6 +47,9 @@ Singleton {
     readonly property color surfaceVariantText: _token("on_surface_variant", "onSurfaceVariant")
     readonly property color outline: _token("outline", "outline")
     readonly property color outlineVariant: _token("outline_variant", "outlineVariant")
+    readonly property color inverseSurface: _token("inverse_surface", "inverseSurface")
+    readonly property color inverseSurfaceText: _token("inverse_on_surface", "inverseOnSurface")
+    readonly property color inversePrimary: _token("inverse_primary", "inversePrimary")
 
     readonly property color primary: _token("primary", "primary")
     readonly property color primaryText: _token("on_primary", "onPrimary")
@@ -56,11 +63,14 @@ Singleton {
 
     readonly property color tertiary: _token("tertiary", "tertiary")
     readonly property color tertiaryText: _token("on_tertiary", "onTertiary")
+    readonly property color tertiaryContainer: _token("tertiary_container", "tertiaryContainer")
+    readonly property color tertiaryContainerText: _token("on_tertiary_container", "onTertiaryContainer")
 
     readonly property color error: _token("error", "error")
     readonly property color errorText: _token("on_error", "onError")
     readonly property color errorContainer: _token("error_container", "errorContainer")
     readonly property color errorContainerText: _token("on_error_container", "onErrorContainer")
+    readonly property color shadow: _token("shadow", "shadow")
 
     // Convenient aliases for dash-polkit & bar surfaces
     readonly property color scrim: usingMatugen ? withAlpha(background, 0.55) : Qt.color(_fallback.scrim)

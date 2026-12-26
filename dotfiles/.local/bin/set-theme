@@ -5,10 +5,13 @@ set -eu
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/matugen"
 MODE_FILE="$STATE_DIR/mode"
+SCHEME_FILE="$STATE_DIR/scheme"
 WALL_FILE="$STATE_DIR/current_wallpaper"
 THUMB_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper/thumbnails"
 MATUGEN_DIR="$HOME/.config/quickshell/dashq/matugen"
 MATUGEN_CONFIG="$MATUGEN_DIR/config.toml"
+DASHQ_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/dashq"
+DASHQ_SETTINGS="$DASHQ_CONFIG_DIR/settings.json"
 DASHQ_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dashq"
 DASHQ_SESSION="$DASHQ_STATE_DIR/session.json"
 
@@ -35,6 +38,20 @@ if [ -f "$MODE_FILE" ]; then
         dark|light) TARGET_MODE="$saved_mode" ;;
     esac
 fi
+
+TARGET_SCHEME="scheme-expressive"
+raw_scheme=""
+if command -v jq >/dev/null 2>&1 && [ -f "$DASHQ_SETTINGS" ]; then
+    raw_scheme="$(jq -r '.matugenScheme // empty' "$DASHQ_SETTINGS" 2>/dev/null || true)"
+fi
+if [ -z "$raw_scheme" ] && [ -f "$SCHEME_FILE" ]; then
+    raw_scheme="$(cat "$SCHEME_FILE")"
+fi
+case "$raw_scheme" in
+    scheme-content|scheme-expressive|scheme-fidelity|scheme-fruit-salad|scheme-monochrome|scheme-neutral|scheme-rainbow|scheme-tonal-spot|scheme-vibrant|scheme-smart)
+        TARGET_SCHEME="$raw_scheme"
+        ;;
+esac
 
 CURRENT_WALL=""
 [ -f "$WALL_FILE" ] && CURRENT_WALL="$(cat "$WALL_FILE")"
@@ -66,6 +83,7 @@ if [ -z "$TARGET_WALL" ] || [ ! -f "$TARGET_WALL" ]; then
 fi
 
 printf '%s\n' "$TARGET_MODE" > "$MODE_FILE"
+printf '%s\n' "$TARGET_SCHEME" > "$SCHEME_FILE"
 printf '%s\n' "$TARGET_WALL" > "$WALL_FILE"
 
 # Apply wallpaper (gslapper for video, awww for static) and pick matugen input.
@@ -103,15 +121,15 @@ if command -v matugen >/dev/null 2>&1; then
     matugen_ok=1
     if [ -n "$FEED_WALL" ] && [ -f "$FEED_WALL" ]; then
         if [ -f "$MATUGEN_CONFIG" ]; then
-            (cd "$MATUGEN_DIR" && matugen image "$FEED_WALL" -m "$TARGET_MODE" --source-color-index 0 -c "$MATUGEN_CONFIG") || matugen_ok=0
+            (cd "$MATUGEN_DIR" && matugen image "$FEED_WALL" -t "$TARGET_SCHEME" -m "$TARGET_MODE" --source-color-index 0 -c "$MATUGEN_CONFIG") || matugen_ok=0
         else
-            matugen image "$FEED_WALL" -m "$TARGET_MODE" --source-color-index 0 || matugen_ok=0
+            matugen image "$FEED_WALL" -t "$TARGET_SCHEME" -m "$TARGET_MODE" --source-color-index 0 || matugen_ok=0
         fi
     else
         if [ -f "$MATUGEN_CONFIG" ]; then
-            (cd "$MATUGEN_DIR" && matugen color hex "#6750A4" -m "$TARGET_MODE" -c "$MATUGEN_CONFIG") || matugen_ok=0
+            (cd "$MATUGEN_DIR" && matugen color hex "#6750A4" -t "$TARGET_SCHEME" -m "$TARGET_MODE" -c "$MATUGEN_CONFIG") || matugen_ok=0
         else
-            matugen color hex "#6750A4" -m "$TARGET_MODE" || matugen_ok=0
+            matugen color hex "#6750A4" -t "$TARGET_SCHEME" -m "$TARGET_MODE" || matugen_ok=0
         fi
     fi
     if [ "$matugen_ok" -eq 0 ]; then

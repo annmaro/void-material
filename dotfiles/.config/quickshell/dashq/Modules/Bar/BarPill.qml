@@ -14,17 +14,17 @@ Rectangle {
     visible: shown
     height: BarMetrics.barHeight
     implicitHeight: BarMetrics.barHeight
-    implicitWidth: innerRow.implicitWidth + BarMetrics.pillPadding * 2
+    implicitWidth: innerRow.implicitWidth + (BarMetrics.floating ? BarMetrics.pillPadding : 6) * 2
     radius: BarMetrics.pillRadius
     color: {
-        if (pill.active)
-            return Theme.withAlpha(Theme.primary, 0.22);
-        if (pill.interactive && pill.hovered)
+        if (pill.active || (pill.interactive && pill.hovered))
             return BarMetrics.pillHoverFill;
-        return BarMetrics.pillFill;
+        if (!BarMetrics.floating)
+            return "transparent";
+        return BarMetrics.widgetFill;
     }
     border.width: BarMetrics.floating ? BarMetrics.borderWidth : 0
-    border.color: pill.active ? Theme.withAlpha(Theme.primary, 0.55) : BarMetrics.pillBorder
+    border.color: pill.active ? Theme.withAlpha(Theme.primary, 0.65) : BarMetrics.pillBorder
 
     Behavior on color {
         ColorAnimation { duration: Anims.fastEffectsMs }

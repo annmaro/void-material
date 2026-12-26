@@ -49,13 +49,18 @@ Singleton {
             `${Paths.configDir}/gtk-3.0`,
             `${Paths.configDir}/gtk-4.0`,
             `${Paths.configDir}/qt6ct/colors`,
+            `${Paths.configDir}/Kvantum/matugen`,
+            `${Paths.configDir}/rovr/themes`,
+            `${Paths.configDir}/fastfetch`,
             Paths.dashqCacheDir
         ]);
         matugenProc.activeMode = req.mode;
         matugenProc.activeWallpaper = req.wallpaper;
         matugenProc.command = [
             "matugen", "image", req.wallpaper,
+            "-t", SettingsData.matugenScheme || "scheme-expressive",
             "-m", req.mode,
+            "--source-color-index", "0",
             "-c", Paths.matugenConfigPath
         ];
         matugenProc.running = true;
@@ -106,6 +111,13 @@ Singleton {
             root.regenerate();
         }
         function onIsLightModeChanged() {
+            root.regenerate();
+        }
+    }
+
+    Connections {
+        target: SettingsData
+        function onMatugenSchemeChanged() {
             root.regenerate();
         }
     }

@@ -126,8 +126,8 @@ Column {
         ToggleRow {
             label: "Floating Pills"
             description: "Render separated floating pills with click-through gaps."
-            checked: !!(page.barCfg.floating ?? true)
-            modified: !SettingsData.isDefault("bar", "floating", !!(page.barCfg.floating ?? true))
+            checked: !!(page.barCfg.floating ?? false)
+            modified: !SettingsData.isDefault("bar", "floating", !!(page.barCfg.floating ?? false))
             onToggled: (v) => SettingsData.setFloating(v)
             onResetClicked: SettingsData.resetBar("floating")
         }
@@ -153,16 +153,42 @@ Column {
         }
 
         SliderRow {
-            label: "Surface Opacity"
-            description: "Background alpha for bar pills and docked bar backdrop."
+            label: "Bar Background Opacity"
+            description: "Background alpha for the docked full-width bar surface."
             from: 0.25
             to: 1.0
             stepSize: 0.01
-            value: page.barCfg.opacity ?? 0.92
-            valueText: `${Math.round((page.barCfg.opacity ?? 0.92) * 100)}%`
-            modified: !SettingsData.isDefault("bar", "opacity", page.barCfg.opacity ?? 0.92)
+            value: page.barCfg.opacity ?? 0.75
+            valueText: `${Math.round((page.barCfg.opacity ?? 0.75) * 100)}%`
+            modified: !SettingsData.isDefault("bar", "opacity", page.barCfg.opacity ?? 0.75)
             onValueEdited: (v) => SettingsData.setBar("opacity", v)
             onResetClicked: SettingsData.resetBar("opacity")
+        }
+
+        SliderRow {
+            label: "Widget Background Opacity"
+            description: "Background alpha for individual bar widgets."
+            from: 0.0
+            to: 1.0
+            stepSize: 0.01
+            value: page.barCfg.widgetOpacity ?? 0.75
+            valueText: `${Math.round((page.barCfg.widgetOpacity ?? 0.75) * 100)}%`
+            modified: !SettingsData.isDefault("bar", "widgetOpacity", page.barCfg.widgetOpacity ?? 0.75)
+            onValueEdited: (v) => SettingsData.setBar("widgetOpacity", v)
+            onResetClicked: SettingsData.resetBar("widgetOpacity")
+        }
+
+        SliderRow {
+            label: "Popup Opacity"
+            description: "Background alpha for calendar, controls, weather, media, and notification popups."
+            from: 0.25
+            to: 1.0
+            stepSize: 0.01
+            value: page.barCfg.popupOpacity ?? 0.75
+            valueText: `${Math.round((page.barCfg.popupOpacity ?? 0.75) * 100)}%`
+            modified: !SettingsData.isDefault("bar", "popupOpacity", page.barCfg.popupOpacity ?? 0.75)
+            onValueEdited: (v) => SettingsData.setBar("popupOpacity", v)
+            onResetClicked: SettingsData.resetBar("popupOpacity")
         }
 
         SliderRow {
@@ -171,9 +197,9 @@ Column {
             from: 0
             to: 4
             stepSize: 1
-            value: page.barCfg.borderWidth ?? 1
-            valueText: `${page.barCfg.borderWidth ?? 1} px`
-            modified: !SettingsData.isDefault("bar", "borderWidth", page.barCfg.borderWidth ?? 1)
+            value: page.barCfg.borderWidth ?? 0
+            valueText: `${page.barCfg.borderWidth ?? 0} px`
+            modified: !SettingsData.isDefault("bar", "borderWidth", page.barCfg.borderWidth ?? 0)
             onValueEdited: (v) => SettingsData.setBar("borderWidth", Math.round(v))
             onResetClicked: SettingsData.resetBar("borderWidth")
         }
@@ -184,9 +210,9 @@ Column {
             from: 0
             to: 24
             stepSize: 1
-            value: Math.min(24, page.barCfg.pillRadius ?? 999)
-            valueText: (page.barCfg.pillRadius ?? 999) >= 24 ? "Pill" : `${page.barCfg.pillRadius} px`
-            modified: !SettingsData.isDefault("bar", "pillRadius", page.barCfg.pillRadius ?? 999)
+            value: Math.min(24, page.barCfg.pillRadius ?? 0)
+            valueText: (page.barCfg.pillRadius ?? 0) >= 24 ? "Pill" : `${page.barCfg.pillRadius ?? 0} px`
+            modified: !SettingsData.isDefault("bar", "pillRadius", page.barCfg.pillRadius ?? 0)
             onValueEdited: (v) => SettingsData.setBar("pillRadius", Math.round(v) >= 24 ? 999 : Math.round(v))
             onResetClicked: SettingsData.resetBar("pillRadius")
         }
@@ -199,11 +225,11 @@ Column {
             showDivider: false
             label: "Format String"
             description: "Qt date/time pattern. Adding 's' enables per-second updates."
-            text: page.barCfg.clockFormat ?? "ddd, d MMM  HH:mm"
+            text: page.barCfg.clockFormat ?? "HH:mm ddd d MMM"
             applyOnEdit: true
             mono: true
-            previewText: `Preview: ${Qt.formatDateTime(new Date(), (page.barCfg.clockFormat ?? "ddd, d MMM  HH:mm") || "ddd, d MMM  HH:mm")}`
-            modified: !SettingsData.isDefault("bar", "clockFormat", page.barCfg.clockFormat ?? "ddd, d MMM  HH:mm")
+            previewText: `Preview: ${Qt.formatDateTime(new Date(), (page.barCfg.clockFormat ?? "HH:mm ddd d MMM") || "HH:mm ddd d MMM")}`
+            modified: !SettingsData.isDefault("bar", "clockFormat", page.barCfg.clockFormat ?? "HH:mm ddd d MMM")
             onApplied: (val) => SettingsData.setBar("clockFormat", val)
             onResetClicked: SettingsData.resetBar("clockFormat")
         }

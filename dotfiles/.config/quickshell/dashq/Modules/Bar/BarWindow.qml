@@ -90,17 +90,96 @@ PanelWindow {
         id: leftSection
         anchors {
             left: parent.left
-            leftMargin: BarMetrics.floating ? 0 : BarMetrics.outerMargin
+            leftMargin: BarMetrics.floating ? 0 : 12
             verticalCenter: parent.verticalCenter
         }
-        spacing: BarMetrics.pillSpacing
+        spacing: BarMetrics.floating ? BarMetrics.pillSpacing : 6
+
+        // Void Linux logo at the beginning of left widgets
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            verticalAlignment: Text.AlignVCenter
+            text: ""
+            color: Theme.primary
+            font.family: Theme.fontMono
+            font.pixelSize: BarMetrics.iconSize + 2
+            rightPadding: 2
+        }
+
+        Text {
+            visible: leftRepeater.count > 0
+            anchors.verticalCenter: parent.verticalCenter
+            verticalAlignment: Text.AlignVCenter
+            text: "|"
+            color: BarMetrics.separatorColor
+            font.family: Theme.fontMono
+            font.pixelSize: BarMetrics.widgetFontSize
+        }
 
         Repeater {
+            id: leftRepeater
             model: barWindow.leftWidgetsModel
-            delegate: Loader {
+            delegate: Row {
+                id: leftItemWrap
+                required property int index
                 required property var modelData
-                sourceComponent: barWindow.widgetComponent(modelData)
-                visible: item ? item.shown : false
+                readonly property bool isWorkspace: String(modelData) === "workspaces"
+                readonly property bool itemShown: leftLoader.item ? leftLoader.item.shown : false
+                readonly property bool prevWasWorkspace: {
+                    if (index <= 0) return false;
+                    const prev = leftRepeater.itemAt(index - 1);
+                    return prev ? prev.isWorkspace : false;
+                }
+                visible: itemShown
+                spacing: 4
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    visible: !leftItemWrap.isWorkspace && leftItemWrap.prevWasWorkspace
+                    anchors.verticalCenter: parent.verticalCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "|"
+                    color: BarMetrics.separatorColor
+                    font.family: Theme.fontMono
+                    font.pixelSize: BarMetrics.widgetFontSize
+                    rightPadding: 2
+                }
+
+                Text {
+                    visible: !leftItemWrap.isWorkspace && (leftItemWrap.index === 0 || leftItemWrap.prevWasWorkspace)
+                    anchors.verticalCenter: parent.verticalCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "["
+                    color: BarMetrics.bracketColor
+                    font.family: Theme.fontMono
+                    font.pixelSize: BarMetrics.widgetFontSize
+                    font.weight: Font.Bold
+                }
+
+                Loader {
+                    id: leftLoader
+                    anchors.verticalCenter: parent.verticalCenter
+                    sourceComponent: barWindow.widgetComponent(leftItemWrap.modelData)
+                }
+
+                Text {
+                    visible: {
+                        if (leftItemWrap.isWorkspace) return false;
+                        for (let i = leftItemWrap.index + 1; i < leftRepeater.count; i++) {
+                            const next = leftRepeater.itemAt(i);
+                            if (next && next.itemShown && !next.isWorkspace)
+                                return false;
+                        }
+                        return true;
+                    }
+                    anchors.verticalCenter: parent.verticalCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "]"
+                    color: BarMetrics.bracketColor
+                    font.family: Theme.fontMono
+                    font.pixelSize: BarMetrics.widgetFontSize
+                    font.weight: Font.Bold
+                }
             }
         }
     }
@@ -109,12 +188,13 @@ PanelWindow {
     Row {
         id: centerSection
         anchors.centerIn: parent
-        spacing: BarMetrics.pillSpacing
+        spacing: BarMetrics.floating ? BarMetrics.pillSpacing : 6
 
         Repeater {
             model: barWindow.centerWidgetsModel
             delegate: Loader {
                 required property var modelData
+                anchors.verticalCenter: parent.verticalCenter
                 sourceComponent: barWindow.widgetComponent(modelData)
                 visible: item ? item.shown : false
             }
@@ -126,18 +206,83 @@ PanelWindow {
         id: rightSection
         anchors {
             right: parent.right
-            rightMargin: BarMetrics.floating ? 0 : BarMetrics.outerMargin
+            rightMargin: BarMetrics.floating ? 0 : 12
             verticalCenter: parent.verticalCenter
         }
-        spacing: BarMetrics.pillSpacing
+        spacing: 2
+
+        readonly property bool hasVisibleRight: {
+            for (let i = 0; i < rightRepeater.count; i++) {
+                const it = rightRepeater.itemAt(i);
+                if (it && it.itemShown)
+                    return true;
+            }
+            return false;
+        }
+
+        Text {
+            visible: rightSection.hasVisibleRight
+            anchors.verticalCenter: parent.verticalCenter
+            verticalAlignment: Text.AlignVCenter
+            text: "["
+            color: BarMetrics.bracketColor
+            font.family: Theme.fontMono
+            font.pixelSize: BarMetrics.widgetFontSize
+            font.weight: Font.Bold
+            rightPadding: 2
+        }
 
         Repeater {
+            id: rightRepeater
             model: barWindow.rightWidgetsModel
-            delegate: Loader {
+            delegate: Row {
+                id: rightItemWrap
+                required property int index
                 required property var modelData
-                sourceComponent: barWindow.widgetComponent(modelData)
-                visible: item ? item.shown : false
+                readonly property bool itemShown: rightLoader.item ? rightLoader.item.shown : false
+                readonly property bool showSep: {
+                    if (!itemShown) return false;
+                    for (let i = 0; i < rightItemWrap.index; i++) {
+                        const prev = rightRepeater.itemAt(i);
+                        if (prev && prev.itemShown)
+                            return true;
+                    }
+                    return false;
+                }
+                visible: itemShown
+                spacing: 2
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    visible: rightItemWrap.showSep
+                    anchors.verticalCenter: parent.verticalCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "/"
+                    color: BarMetrics.separatorColor
+                    font.family: Theme.fontMono
+                    font.pixelSize: BarMetrics.widgetFontSize
+                    leftPadding: 2
+                    rightPadding: 2
+                }
+
+                Loader {
+                    id: rightLoader
+                    anchors.verticalCenter: parent.verticalCenter
+                    sourceComponent: barWindow.widgetComponent(rightItemWrap.modelData)
+                }
             }
+        }
+
+        Text {
+            visible: rightSection.hasVisibleRight
+            anchors.verticalCenter: parent.verticalCenter
+            verticalAlignment: Text.AlignVCenter
+            text: "]"
+            color: BarMetrics.bracketColor
+            font.family: Theme.fontMono
+            font.pixelSize: BarMetrics.widgetFontSize
+            font.weight: Font.Bold
+            leftPadding: 2
         }
     }
 

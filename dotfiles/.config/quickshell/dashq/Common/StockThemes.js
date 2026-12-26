@@ -3,7 +3,11 @@
 // Static fallback palette matching dash-polkit's original warm void-material tokens.
 var VOID_MATERIAL_DARK = {
     background: "#1a1816",
+    onBackground: "#f5efe6",
     surface: "#24211e",
+    surfaceDim: "#1a1816",
+    surfaceBright: "#3a3530",
+    surfaceContainerLowest: "#141210",
     surfaceContainerLow: "#1e1b18",
     surfaceContainer: "#24211e",
     surfaceContainerHigh: "#302c28",
@@ -13,6 +17,9 @@ var VOID_MATERIAL_DARK = {
     onSurfaceVariant: "#c4bcb0",
     outline: "#8d8579",
     outlineVariant: "#38ffffff",
+    inverseSurface: "#f5efe6",
+    inverseOnSurface: "#24211e",
+    inversePrimary: "#7a6636",
     primary: "#c9b890",
     onPrimary: "#1c1914",
     primaryContainer: "#33c9b890",
@@ -23,16 +30,23 @@ var VOID_MATERIAL_DARK = {
     onSecondaryContainer: "#f5efe6",
     tertiary: "#b8a67d",
     onTertiary: "#1c1914",
+    tertiaryContainer: "#33b8a67d",
+    onTertiaryContainer: "#f5efe6",
     error: "#e06c5b",
     onError: "#1c1914",
     errorContainer: "#26e06c5b",
     onErrorContainer: "#f5efe6",
+    shadow: "#000000",
     scrim: "#8c0b0907"
 };
 
 var VOID_MATERIAL_LIGHT = {
     background: "#f6f2eb",
+    onBackground: "#24211e",
     surface: "#f6f2eb",
+    surfaceDim: "#e1dad0",
+    surfaceBright: "#fcfaf6",
+    surfaceContainerLowest: "#ffffff",
     surfaceContainerLow: "#f0ebe2",
     surfaceContainer: "#e9e3d8",
     surfaceContainerHigh: "#e1dad0",
@@ -42,6 +56,9 @@ var VOID_MATERIAL_LIGHT = {
     onSurfaceVariant: "#595249",
     outline: "#7b7367",
     outlineVariant: "#3324211e",
+    inverseSurface: "#302c28",
+    inverseOnSurface: "#f5efe6",
+    inversePrimary: "#c9b890",
     primary: "#7a6636",
     onPrimary: "#ffffff",
     primaryContainer: "#e6d8b3",
@@ -52,10 +69,13 @@ var VOID_MATERIAL_LIGHT = {
     onSecondaryContainer: "#241f14",
     tertiary: "#5c6b53",
     onTertiary: "#ffffff",
+    tertiaryContainer: "#dce3d6",
+    onTertiaryContainer: "#1a2415",
     error: "#b33a2c",
     onError: "#ffffff",
     errorContainer: "#f5d7d3",
     onErrorContainer: "#3d0f0a",
+    shadow: "#000000",
     scrim: "#660b0907"
 };
 

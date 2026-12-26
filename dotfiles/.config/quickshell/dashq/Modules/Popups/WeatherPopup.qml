@@ -53,7 +53,7 @@ PanelWindow {
         width: parent.width
         implicitHeight: body.implicitHeight + 32
         radius: Theme.radiusXL
-        color: Theme.withAlpha(Theme.surfaceContainer, 0.86)
+        color: BarMetrics.popupFill
         border.width: 1
         border.color: Theme.borderSubtle
 

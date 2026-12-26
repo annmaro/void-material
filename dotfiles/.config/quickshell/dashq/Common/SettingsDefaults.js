@@ -9,8 +9,8 @@ var DENSITY_PRESETS = {
         pillPadding: 14,
         pillSpacing: 8,
         innerSpacing: 8,
-        widgetFontSize: 14,
-        iconSize: 18
+        widgetFontSize: 15,
+        iconSize: 19
     },
     comfortable: {
         barHeight: 34,
@@ -18,8 +18,8 @@ var DENSITY_PRESETS = {
         pillPadding: 12,
         pillSpacing: 6,
         innerSpacing: 6,
-        widgetFontSize: 13,
-        iconSize: 15
+        widgetFontSize: 14,
+        iconSize: 16
     },
     compact: {
         barHeight: 32,
@@ -27,8 +27,8 @@ var DENSITY_PRESETS = {
         pillPadding: 10,
         pillSpacing: 5,
         innerSpacing: 5,
-        widgetFontSize: 12,
-        iconSize: 15
+        widgetFontSize: 13,
+        iconSize: 16
     },
     dense: {
         barHeight: 28,
@@ -36,10 +36,23 @@ var DENSITY_PRESETS = {
         pillPadding: 8,
         pillSpacing: 4,
         innerSpacing: 4,
-        widgetFontSize: 11,
-        iconSize: 14
+        widgetFontSize: 12,
+        iconSize: 15
     }
 };
+
+var MATUGEN_SCHEMES = [
+    { value: "scheme-expressive", label: "Expressive" },
+    { value: "scheme-tonal-spot", label: "Tonal Spot" },
+    { value: "scheme-vibrant", label: "Vibrant" },
+    { value: "scheme-fidelity", label: "Fidelity" },
+    { value: "scheme-content", label: "Content" },
+    { value: "scheme-fruit-salad", label: "Fruit Salad" },
+    { value: "scheme-rainbow", label: "Rainbow" },
+    { value: "scheme-neutral", label: "Neutral" },
+    { value: "scheme-monochrome", label: "Monochrome" },
+    { value: "scheme-smart", label: "Smart" }
+];
 
 var MOTION_PRESETS = [
     { value: -1, label: "Off" },
@@ -68,12 +81,14 @@ var ALL_BAR_WIDGETS = [
 
 var DEFAULT_BAR_CONFIG = {
     position: "top",
-    floating: true,
+    floating: false,
     density: "comfortable",
-    opacity: 0.92,
-    borderWidth: 1,
-    pillRadius: 999,
-    clockFormat: "ddd, d MMM  HH:mm",
+    opacity: 0.75,
+    widgetOpacity: 0.75,
+    popupOpacity: 0.75,
+    borderWidth: 0,
+    pillRadius: 0,
+    clockFormat: "HH:mm ddd d MMM",
     leftWidgets: ["workspaces", "focusedApp"],
     centerWidgets: ["clock", "media"],
     rightWidgets: ["weather", "sysinfo", "network", "battery", "controls", "systemTray", "notifications"]
@@ -96,15 +111,16 @@ var DEFAULT_LOCK_CONFIG = {
 };
 
 var DEFAULT_SETTINGS = {
-    configVersion: 1,
+    configVersion: 2,
     bar: DEFAULT_BAR_CONFIG,
     weather: DEFAULT_WEATHER_CONFIG,
     lock: DEFAULT_LOCK_CONFIG,
     motionDuration: 2, // index into [0.5, 0.75, 1.0, 1.5, 2.0]; -1 disables motion
     animationEffect: "standard", // "standard" | "directional" | "depth"
     matugenEnabled: true,
+    matugenScheme: "scheme-expressive",
     fallbackTheme: "void-material",
-    fontSans: "Cantarell, Inter, Adwaita Sans, sans-serif",
+    fontSans: "JetBrainsMono Nerd Font, monospace",
     fontMono: "JetBrainsMono Nerd Font, monospace"
 };
 

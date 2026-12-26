@@ -1,5 +1,6 @@
 import QtQuick
 import "../../../Common"
+import "../../../Common/SettingsDefaults.js" as Defaults
 import "../../../Services"
 import ".."
 
@@ -54,6 +55,120 @@ Column {
             modified: !SettingsData.isDefault("root", "matugenEnabled", SettingsData.matugenEnabled)
             onToggled: (v) => SettingsData.setRoot("matugenEnabled", v)
             onResetClicked: SettingsData.resetRoot("matugenEnabled")
+        }
+
+        Column {
+            width: parent.width
+            spacing: 8
+            topPadding: 8
+            bottomPadding: 8
+
+            Rectangle {
+                width: parent.width
+                height: 1
+                color: Theme.borderSubtle
+            }
+
+            Row {
+                width: parent.width
+                spacing: 8
+
+                Column {
+                    width: parent.width - schemeResetBtn.width - 8
+                    spacing: 2
+
+                    Text {
+                        text: "Matugen Scheme"
+                        color: Theme.surfaceText
+                        font.family: Theme.fontSans
+                        font.pixelSize: 13
+                        font.weight: Font.Medium
+                    }
+
+                    Text {
+                        text: "Material 3 palette algorithm passed via matugen -t."
+                        color: Theme.textMuted
+                        font.family: Theme.fontSans
+                        font.pixelSize: 11
+                        wrapMode: Text.WordWrap
+                        width: parent.width
+                    }
+                }
+
+                Rectangle {
+                    id: schemeResetBtn
+                    visible: !SettingsData.isDefault("root", "matugenScheme", SettingsData.matugenScheme)
+                    implicitWidth: visible ? schemeResetLbl.implicitWidth + 16 : 0
+                    implicitHeight: 24
+                    radius: Theme.pillRadius
+                    color: schemeResetMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer
+                    border.width: 1
+                    border.color: Theme.borderSubtle
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    Text {
+                        id: schemeResetLbl
+                        anchors.centerIn: parent
+                        text: "Reset"
+                        color: Theme.surfaceVariantText
+                        font.family: Theme.fontSans
+                        font.pixelSize: 11
+                    }
+
+                    MouseArea {
+                        id: schemeResetMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: SettingsData.resetRoot("matugenScheme")
+                    }
+                }
+            }
+
+            Flow {
+                width: parent.width
+                spacing: 6
+
+                Repeater {
+                    model: Defaults.MATUGEN_SCHEMES
+
+                    delegate: Rectangle {
+                        required property var modelData
+                        readonly property bool isSelected: modelData.value === SettingsData.matugenScheme
+
+                        implicitWidth: schemeLbl.implicitWidth + 18
+                        implicitHeight: 26
+                        radius: Theme.pillRadius
+                        color: isSelected
+                            ? Theme.tertiaryContainer
+                            : (schemeMouse.containsMouse ? Theme.surfaceContainerHigh : Theme.surfaceContainer)
+                        border.width: 1
+                        border.color: isSelected ? Theme.tertiary : Theme.borderSubtle
+
+                        Behavior on color {
+                            ColorAnimation { duration: Anims.fastEffectsMs }
+                        }
+
+                        Text {
+                            id: schemeLbl
+                            anchors.centerIn: parent
+                            text: modelData.label
+                            color: parent.isSelected ? Theme.tertiaryContainerText : Theme.surfaceVariantText
+                            font.family: Theme.fontSans
+                            font.pixelSize: 12
+                            font.weight: parent.isSelected ? Font.DemiBold : Font.Medium
+                        }
+
+                        MouseArea {
+                            id: schemeMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: SettingsData.setRoot("matugenScheme", modelData.value)
+                        }
+                    }
+                }
+            }
         }
 
         ChoiceRow {
@@ -155,6 +270,7 @@ Column {
                         { label: "Primary", col: Theme.primary },
                         { label: "Secondary", col: Theme.secondary },
                         { label: "Tertiary", col: Theme.tertiary },
+                        { label: "Tertiary C.", col: Theme.tertiaryContainer },
                         { label: "Surface", col: Theme.surfaceContainer },
                         { label: "Elevated", col: Theme.surfaceContainerHigh },
                         { label: "Error", col: Theme.error }

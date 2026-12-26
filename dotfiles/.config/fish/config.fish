@@ -52,3 +52,6 @@ end
 
 # Added by Antigravity CLI installer
 set -gx PATH "/home/annmaro/.local/bin" $PATH
+
+# Qt6 tools (qmllint)
+set -gx PATH "/usr/lib/qt6/bin" $PATH
