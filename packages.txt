@@ -62,6 +62,7 @@ mesa-demos
 mesa-dri
 mesa-vulkan-intel
 mpv
+mpv-mpris
 nano
 ncdu
 ncurses-devel
@@ -71,11 +72,13 @@ nss-mdns
 openssh
 openssl-devel
 pahole
+pam-devel
 pandoc
 papirus-icon-theme
 pavucontrol
 pipewire
 psmisc
+pulseaudio-devel
 qbittorrent
 qbittorrent-cli
 qemu
@@ -97,6 +100,7 @@ tuigreet
 tumbler
 ufw
 unrar
+unzip
 virt-manager
 void-repo-nonfree
 wev
@@ -109,5 +113,6 @@ xdg-desktop-portal-wlr
 xdg-user-dirs
 xdg-utils
 xmirror
+yt-dlp
 zramen
 zstd
