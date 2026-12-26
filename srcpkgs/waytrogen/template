@@ -1,0 +1,31 @@
+# Template file for 'waytrogen'
+pkgname=waytrogen
+version=1.0.1
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config"
+makedepends="sqlite-devel wayland-devel libxkbcommon-devel fontconfig-devel freetype-devel"
+short_desc="GUI wallpaper changer for Wayland"
+maintainer="Anand Kumar <anandk60440@gmail.com>"
+license="Unlicense"
+homepage="https://github.com/nikolaizombie1/waytrogen"
+distfiles="https://github.com/nikolaizombie1/waytrogen/archive/refs/tags/${version}.tar.gz"
+checksum=ea31801496ca4a44840d816a34816cdaec6d6d4add03f97a0034f9e471b20981
+
+do_build() {
+	cargo auditable build --release --target "${RUST_TARGET}"
+}
+
+do_install() {
+	vbin "target/${RUST_TARGET}/release/waytrogen"
+	vinstall waytrogen.desktop 644 usr/share/applications
+	vinstall README-Assets/WaytrogenLogo.svg 644 usr/share/icons/hicolor/scalable/apps waytrogen.svg
+	vlicense LICENSE
+
+	local _compdir="target/${RUST_TARGET}/completions"
+	if [ -d "${_compdir}" ]; then
+		vcompletion "${_compdir}/waytrogen.bash" bash
+		vcompletion "${_compdir}/waytrogen.fish" fish
+		vcompletion "${_compdir}/_waytrogen" zsh
+	fi
+}
