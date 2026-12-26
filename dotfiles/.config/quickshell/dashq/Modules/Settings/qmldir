@@ -1,0 +1,9 @@
+module Settings
+Badge 1.0 Badge.qml
+SettingSection 1.0 SettingSection.qml
+SettingRow 1.0 SettingRow.qml
+ToggleRow 1.0 ToggleRow.qml
+SliderRow 1.0 SliderRow.qml
+ChoiceRow 1.0 ChoiceRow.qml
+TextRow 1.0 TextRow.qml
+SettingsWindow 1.0 SettingsWindow.qml
