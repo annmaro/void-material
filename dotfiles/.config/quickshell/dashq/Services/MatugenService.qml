@@ -52,6 +52,8 @@ Singleton {
             `${Paths.configDir}/Kvantum/matugen`,
             `${Paths.configDir}/rovr/themes`,
             `${Paths.configDir}/fastfetch`,
+            `${Paths.configDir}/qutebrowser`,
+            `${Paths.home}/.local/share/qutebrowser/greasemonkey`,
             Paths.dashqCacheDir
         ]);
         matugenProc.activeMode = req.mode;

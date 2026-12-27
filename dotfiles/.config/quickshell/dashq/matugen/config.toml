@@ -49,3 +49,17 @@ output_path = "~/.config/rovr/themes/matugen.tcss"
 [templates.fastfetch]
 input_path = "./templates/fastfetch.jsonc"
 output_path = "~/.config/fastfetch/config.jsonc"
+
+[templates.qutebrowser]
+input_path = "./templates/qutebrowser-colors.py"
+output_path = "~/.config/qutebrowser/matugen-colors.py"
+post_hook = 'sh -c "pgrep -x qutebrowser >/dev/null 2>&1 && qutebrowser :config-source >/dev/null 2>&1 || true"'
+
+[templates.qutebrowser_darkmode]
+input_path = "./templates/qutebrowser-darkmode.css"
+output_path = "~/.config/qutebrowser/matugen-darkmode.css"
+
+[templates.qutebrowser_marvelreading]
+input_path = "./templates/marvelreading-dark.user.js"
+output_path = "~/.local/share/qutebrowser/greasemonkey/marvelreading-dark.user.js"
+post_hook = 'sh -c "pgrep -x qutebrowser >/dev/null 2>&1 && qutebrowser :greasemonkey-reload >/dev/null 2>&1 || true"'

@@ -287,6 +287,16 @@ install_dotfiles() {
         done
     fi
 
+    # ~/.local/share/qutebrowser/greasemonkey/* userscripts
+    if [ -d "$DOTS/.local/share/qutebrowser/greasemonkey" ]; then
+        run_cmd mkdir -p "$HOME/.local/share/qutebrowser/greasemonkey"
+        for script in "$DOTS/.local/share/qutebrowser/greasemonkey"/*; do
+            [ -e "$script" ] || continue
+            name="$(basename "$script")"
+            deploy_dotfile "$script" "$HOME/.local/share/qutebrowser/greasemonkey/$name"
+        done
+    fi
+
     # ~/sv/* user runit services
     if [ -d "$DOTS/sv" ]; then
         run_cmd mkdir -p "$HOME/sv"

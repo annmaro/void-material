@@ -29,7 +29,9 @@ mkdir -p \
     "$HOME/.config/qt6ct/colors" \
     "$HOME/.config/Kvantum/matugen" \
     "$HOME/.config/rovr/themes" \
-    "$HOME/.config/fastfetch"
+    "$HOME/.config/fastfetch" \
+    "$HOME/.config/qutebrowser" \
+    "$HOME/.local/share/qutebrowser/greasemonkey"
 
 TARGET_MODE="dark"
 if [ -f "$MODE_FILE" ]; then
