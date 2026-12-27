@@ -27,17 +27,15 @@ Ported from [nixri](https://github.com/annmaro/nixri) to keep dotfiles, system c
 
 ## Screenshots
 
-<!-- Replace the empty src/href placeholders below with your screenshot URLs or relative paths -->
-
 <p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 1" />
+  <a href="https://postimg.cc/K3Mcj7qD" target="_blank">
+    <img src="https://i.postimg.cc/L5yJyNjw/preview1.png" width="800" alt="Void Linux configuration preview 1" />
   </a>
 </p>
 
 <p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 2" />
+  <a href="https://postimg.cc/RJHCh1sX" target="_blank">
+    <img src="https://i.postimg.cc/br6Z63Qc/preview2.png" width="800" alt="Void Linux configuration preview 2" />
   </a>
 </p>
 
@@ -45,26 +43,14 @@ Ported from [nixri](https://github.com/annmaro/nixri) to keep dotfiles, system c
 <summary>More screenshots</summary>
 
 <p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 3" />
+  <a href="https://postimg.cc/mhzgmRb0" target="_blank">
+    <img src="https://i.postimg.cc/66z455F5/preview3.png" width="800" alt="Void Linux configuration preview 3" />
   </a>
 </p>
 
 <p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 4" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 5" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="" target="_blank">
-    <img src="" width="800" alt="Void Linux configuration preview 6" />
+  <a href="https://postimg.cc/hhzt2gSk" target="_blank">
+    <img src="https://i.postimg.cc/7PXJYYjZ/preview4.png" width="800" alt="Void Linux configuration preview 4" />
   </a>
 </p>
 
