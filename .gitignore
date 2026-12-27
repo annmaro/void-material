@@ -19,3 +19,8 @@ dotfiles/.config/age/keys.txt
 dotfiles/.config/rclone/rclone.conf
 supervise/
 dotfiles/.config/dashr/target/
+
+# Matugen-generated qutebrowser outputs
+dotfiles/.config/qutebrowser/matugen-colors.py
+dotfiles/.config/qutebrowser/matugen-darkmode.css
+dotfiles/.local/share/qutebrowser/greasemonkey/marvelreading-dark.user.js
