@@ -37,7 +37,7 @@ else
 fi
 
 case "$choice" in
-    Lock) exec dashq lock ;;
+    Lock) exec "$HOME/.local/bin/dashq" lock ;;
     Logout) exec mmsg dispatch quit ;;
     Suspend) exec loginctl suspend ;;
     Hibernate) exec loginctl hibernate ;;

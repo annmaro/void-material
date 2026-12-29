@@ -7,10 +7,10 @@
   "saved_wallpapers": [
     {
       "monitor": "All",
-      "path": "/home/annmaro/Pictures/Wallpaprs/30.jpg",
+      "path": "/home/annmaro/Pictures/Wallpaprs/output1.png",
       "changer": {
         "Awww": {
-          "resize_mode": "Crop",
+          "resize_mode": "Fit",
           "fill_color": "000000ff",
           "scalling_filter": "Lanczos3",
           "transition_type": "Fade",
@@ -45,7 +45,7 @@
   "changer_doc": "Last Used Changer Description",
   "changer": {
     "Awww": {
-      "resize_mode": "Crop",
+      "resize_mode": "Fit",
       "fill_color": "000000ff",
       "scalling_filter": "Lanczos3",
       "transition_type": "Fade",
@@ -86,7 +86,7 @@
   "selected_monitor_item_doc": "Last Used Monitor Description",
   "selected_monitor_item": "",
   "awww_resize_doc": "Awww Resize Description",
-  "awww_resize": "Crop",
+  "awww_resize": "Fit",
   "awww_fill_color_doc": "Awww Fill Color Description",
   "awww_fill_color": "000000ff",
   "awww_scaling_filter_doc": "Awww Scaling Filter Description",
@@ -125,14 +125,6 @@
   "gslapper_loop": true,
   "gslapper_additional_options_doc": "Custom options for gslapper passed as command line arguments.",
   "gslapper_additional_options": "",
-  "gslapper_fps_cap_doc": "Maximum playback frame rate. Supported values: 30, 60, or 100.",
-  "gslapper_fps_cap": 30,
-  "gslapper_transition_enabled_doc": "Fade between wallpaper changes.",
-  "gslapper_transition_enabled": false,
-  "gslapper_transition_duration_doc": "Fade duration in seconds, from 0.1 to 5.",
-  "gslapper_transition_duration": 0.5,
-  "gslapper_cache_size_doc": "Maximum gSlapper cache size in MB.",
-  "gslapper_cache_size": 256,
   "hide_changer_options_box_doc": "Hide Bottom Bar",
   "hide_changer_options_box": false,
   "theme_doc": "Modifies the appearance of the application. Can be one of the following options:\n\t    Light\n          Dracula\n          Nord\n          SolarizedLight\n          SolarizedDark\n          GruvboxLight\n          GruvboxDark\n          CatppuccinLatte\n          CatppuccinFrappe\n          CatppuccinMacchiato\n          CatppuccinMocha\n          TokyoNight\n          TokyoNightStorm\n          TokyoNightLight\n          KanagawaWave\n          KanagawaDragon\n          KanagawaLotus\n          Moonfly\n          Nightfly\n          Oxocarbon\n          Ferra",

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import "../../../Common"
@@ -23,6 +24,7 @@ Column {
     property bool copied: false
 
     function refresh() {
+        Paths.refreshFace();
         if (!infoProc.running)
             infoProc.running = true;
     }
@@ -153,8 +155,35 @@ Column {
                     color: Theme.primaryContainer
                     anchors.verticalCenter: parent.verticalCenter
 
+                    Image {
+                        id: aboutAvatarImg
+                        anchors.fill: parent
+                        fillMode: Image.PreserveAspectCrop
+                        source: Paths.faceUrl
+                        visible: false
+                        asynchronous: true
+                        cache: false
+                    }
+
+                    Rectangle {
+                        id: aboutAvatarMask
+                        anchors.fill: aboutAvatarImg
+                        radius: Theme.radiusM
+                        visible: false
+                        layer.enabled: true
+                    }
+
+                    MultiEffect {
+                        anchors.fill: aboutAvatarImg
+                        source: aboutAvatarImg
+                        visible: aboutAvatarImg.status === Image.Ready
+                        maskEnabled: true
+                        maskSource: aboutAvatarMask
+                    }
+
                     Text {
                         anchors.centerIn: parent
+                        visible: aboutAvatarImg.status !== Image.Ready
                         text: ""
                         color: Theme.primaryContainerText
                         font.family: Theme.fontMono

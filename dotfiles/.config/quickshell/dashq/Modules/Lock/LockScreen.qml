@@ -34,7 +34,6 @@ Scope {
     readonly property string userName: Quickshell.env("USER") || "user"
     property string hostName: Quickshell.env("HOSTNAME") || "localhost"
     readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || "/tmp"
-    property string facePath: ""
     property int screenshotVersion: 0
 
     readonly property var playingPlayer: {
@@ -67,6 +66,7 @@ Scope {
         showPassword = false;
         errorMessage = "";
         now = new Date();
+        Paths.refreshFace();
 
         if (backgroundMode === "screenshot") {
             var screens = Quickshell.screens;
@@ -161,24 +161,6 @@ Scope {
             var h = text().trim();
             if (h !== "")
                 lockRoot.hostName = h;
-        }
-    }
-
-    Process {
-        id: avatarProc
-        running: true
-        command: [
-            "sh", "-c",
-            'for c in "/var/lib/AccountsService/icons/${USER:-$(whoami)}" "$HOME/.face" "$HOME/.face.icon"; do ' +
-            '  if [ -n "$c" ] && [ -r "$c" ]; then printf "%s" "$c"; exit 0; fi; ' +
-            'done'
-        ]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var p = text.trim();
-                if (p !== "")
-                    lockRoot.facePath = p;
-            }
         }
     }
 
@@ -460,9 +442,10 @@ Scope {
                                 anchors.fill: parent
                                 anchors.margins: 2
                                 fillMode: Image.PreserveAspectCrop
-                                source: lockRoot.facePath !== "" ? ("file://" + lockRoot.facePath) : ""
+                                source: Paths.faceUrl
                                 visible: false
                                 asynchronous: true
+                                cache: false
                             }
 
                             Rectangle {

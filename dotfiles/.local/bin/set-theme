@@ -58,6 +58,12 @@ esac
 CURRENT_WALL=""
 [ -f "$WALL_FILE" ] && CURRENT_WALL="$(cat "$WALL_FILE")"
 
+APPLY_WALL=1
+if [ "${1:-}" = "--no-apply" ]; then
+    APPLY_WALL=0
+    shift
+fi
+
 TARGET_ACTION="${1:-}"
 case "$TARGET_ACTION" in
     dark|light)
@@ -97,7 +103,7 @@ fi
 FEED_WALL=""
 case "$TARGET_WALL" in
     *.mp4|*.webm|*.mkv|*.mov)
-        if [ -x "$WALL_CMD" ]; then
+        if [ "$APPLY_WALL" -eq 1 ] && [ -x "$WALL_CMD" ]; then
             "$WALL_CMD" "$TARGET_WALL" || true
         fi
         base_name="$(basename "$TARGET_WALL")"
@@ -110,10 +116,12 @@ case "$TARGET_WALL" in
         [ -f "$thumb_path" ] && FEED_WALL="$thumb_path"
         ;;
     *)
-        if [ -x "$WALL_CMD" ]; then
-            "$WALL_CMD" "$TARGET_WALL" || true
-        elif command -v awww >/dev/null 2>&1; then
-            awww img "$TARGET_WALL" --transition-type wipe || true
+        if [ "$APPLY_WALL" -eq 1 ]; then
+            if [ -x "$WALL_CMD" ]; then
+                "$WALL_CMD" "$TARGET_WALL" || true
+            elif command -v awww >/dev/null 2>&1; then
+                awww img "$TARGET_WALL" --transition-type wipe || true
+            fi
         fi
         FEED_WALL="$TARGET_WALL"
         ;;
@@ -152,8 +160,8 @@ else
     COLOR_SCHEME="prefer-dark"
 fi
 
-CURSOR_THEME="catppuccin-mocha-mauve-cursors"
-CURSOR_SIZE=24
+CURSOR_THEME="Bibata-Modern-Classic"
+CURSOR_SIZE=20
 
 for gtk_dir in "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"; do
     printf '[Settings]\ngtk-theme-name=%s\ngtk-icon-theme-name=%s\ngtk-application-prefer-dark-theme=%s\ngtk-cursor-theme-name=%s\ngtk-cursor-theme-size=%s\n' \
@@ -174,16 +182,24 @@ fi
 # Sync Papirus folder color to the closest matugen primary color.
 COLORS_JSON="${XDG_CACHE_HOME:-$HOME/.cache}/dashq/colors.json"
 if command -v papirus-folders >/dev/null 2>&1 && command -v jq >/dev/null 2>&1 && [ -f "$COLORS_JSON" ]; then
-    primary_hex="$(jq -r --arg mode "$TARGET_MODE" '.colors[$mode].primary // empty' "$COLORS_JSON" 2>/dev/null || true)"
+    # In dark mode, inverse_primary has the same hue at a mid-tone saturation/lightness
+    # that matches Papirus folder colors much better than the bright pastel primary.
+    if [ "$TARGET_MODE" = "dark" ]; then
+        primary_hex="$(jq -r '.colors.dark.inverse_primary // .colors.dark.primary // empty' "$COLORS_JSON" 2>/dev/null || true)"
+    else
+        primary_hex="$(jq -r '.colors.light.primary // empty' "$COLORS_JSON" 2>/dev/null || true)"
+    fi
     folder_color=""
     if [ -n "$primary_hex" ] && command -v python3 >/dev/null 2>&1; then
         folder_color="$(python3 - "$primary_hex" <<'PY'
+import colorsys
 import sys
 
 hex_val = sys.argv[1].lstrip("#")
 if len(hex_val) != 6:
     sys.exit(0)
-r, g, b = int(hex_val[0:2], 16), int(hex_val[2:4], 16), int(hex_val[4:6], 16)
+r, g, b = (int(hex_val[i:i+2], 16) / 255.0 for i in (0, 2, 4))
+h, l, s = colorsys.rgb_to_hls(r, g, b)
 
 # Approximate RGB centroids for installed papirus-folders colors.
 palette = {
@@ -214,16 +230,34 @@ palette = {
     "yellow": (249, 189, 48),
 }
 
-best = min(
-    palette.items(),
-    key=lambda kv: (kv[1][0] - r) ** 2 + (kv[1][1] - g) ** 2 + (kv[1][2] - b) ** 2,
-)[0]
+achromatic = {"black", "grey", "white"}
+
+if s < 0.12:
+    best = min(
+        achromatic,
+        key=lambda name: abs(colorsys.rgb_to_hls(*(c / 255.0 for c in palette[name]))[1] - l),
+    )
+else:
+    def score(kv):
+        name, (pr, pg, pb) = kv
+        if name in achromatic:
+            return float("inf")
+        ph, pl, ps = colorsys.rgb_to_hls(pr / 255.0, pg / 255.0, pb / 255.0)
+        dh = min(abs(h - ph), 1.0 - abs(h - ph))
+        ds = abs(s - ps)
+        # Prioritize hue so light Material 3 pastels don't fall back to white/grey.
+        return (dh * 6.0) ** 2 + (ds * 0.15) ** 2 + ((l - pl) * 0.1) ** 2
+
+    best = min(palette.items(), key=score)[0]
 print(best)
 PY
 )"
     fi
     if [ -n "$folder_color" ]; then
-        if [ -w "$HOME/.local/share/icons/Papirus" ] || [ -w "/usr/share/icons/Papirus" ]; then
+        current_folder_color="$(papirus-folders -l -t "$ICON_THEME" 2>/dev/null | sed -n 's/^ *> *//p' | head -n 1 || true)"
+        if [ "$current_folder_color" = "$folder_color" ]; then
+            :
+        elif [ -w "$HOME/.local/share/icons/Papirus" ] || [ -w "/usr/share/icons/Papirus" ]; then
             papirus-folders -C "$folder_color" -t "$ICON_THEME" -u >/dev/null 2>&1 || \
                 echo "Warning: papirus-folders failed for color '$folder_color'" >&2
         elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
@@ -251,7 +285,8 @@ if command -v jq >/dev/null 2>&1; then
     fi
 fi
 
-# Ensure mango picks up updated colors.conf even if MANGO_INSTANCE_SIGNATURE is unset.
-if command -v mmsg >/dev/null 2>&1; then
+# Ensure mango picks up updated colors.conf if MANGO_INSTANCE_SIGNATURE is unset
+# (otherwise matugen's mangowc post_hook already triggered reload_config).
+if [ -z "${MANGO_INSTANCE_SIGNATURE:-}" ] && command -v mmsg >/dev/null 2>&1; then
     mmsg dispatch reload_config 2>/dev/null || true
 fi

@@ -12,6 +12,14 @@ PanelWindow {
     readonly property bool isOpen: PopupState.activePopup === "media"
     readonly property bool isBottom: BarMetrics.position === "bottom"
 
+    function isMpd(p) {
+        if (!p)
+            return false;
+        const id = (p.identity || "").toLowerCase();
+        const bus = (p.dbusName || "").toLowerCase();
+        return bus.indexOf("mpd") !== -1 || id.indexOf("music player daemon") !== -1 || id === "mpd";
+    }
+
     readonly property var player: {
         const list = Mpris.players.values;
         if (!list || list.length === 0)
@@ -20,7 +28,11 @@ PanelWindow {
             if (list[i].isPlaying)
                 return list[i];
         }
-        return list[0];
+        for (let i = 0; i < list.length; i++) {
+            if (!isMpd(list[i]))
+                return list[i];
+        }
+        return null;
     }
 
     readonly property bool isPlaying: player ? player.isPlaying : false
@@ -51,7 +63,17 @@ PanelWindow {
         return Math.max(0, Math.min(1, effectivePosition / trackLength));
     }
 
-    visible: isOpen && player !== null
+    readonly property int padX: 16
+    readonly property int padTop: 18
+    readonly property int padBottom: 24
+
+    PopupMotion {
+        id: motion
+        open: win.isOpen && win.player !== null
+        isBottom: win.isBottom
+    }
+
+    visible: motion.windowVisible && player !== null
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
 
@@ -62,11 +84,12 @@ PanelWindow {
     readonly property real screenW: win.screen ? win.screen.width : 0
     readonly property real edgePad: BarMetrics.floating ? BarMetrics.outerMargin : 8
     readonly property real anchorCenterX: PopupState.anchorX("media")
+    readonly property real cardWidth: 460
     readonly property real targetLeft: {
         if (anchorCenterX < 0)
-            return screenW > 0 ? Math.round((screenW - implicitWidth) / 2) : edgePad;
-        const ideal = anchorCenterX - implicitWidth / 2;
-        const maxLeft = screenW > 0 ? Math.max(edgePad, screenW - implicitWidth - edgePad) : ideal;
+            return screenW > 0 ? Math.round((screenW - cardWidth) / 2) : edgePad;
+        const ideal = anchorCenterX - cardWidth / 2;
+        const maxLeft = screenW > 0 ? Math.max(edgePad, screenW - cardWidth - edgePad) : ideal;
         return Math.round(Math.max(edgePad, Math.min(ideal, maxLeft)));
     }
 
@@ -77,13 +100,13 @@ PanelWindow {
     }
 
     margins {
-        top: !isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        bottom: isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        left: targetLeft
+        top: !isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padTop) : 0
+        bottom: isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padBottom) : 0
+        left: Math.max(0, targetLeft - padX)
     }
 
-    implicitWidth: 400
-    implicitHeight: card.implicitHeight
+    implicitWidth: cardWidth + padX * 2
+    implicitHeight: card.implicitHeight + padTop + padBottom
 
     function formatTime(secs) {
         if (!isFinite(secs) || secs < 0)
@@ -147,14 +170,29 @@ PanelWindow {
 
     Rectangle {
         id: card
-        width: parent.width
-        implicitHeight: 136
+        x: win.padX
+        y: win.padTop
+        width: parent.width - win.padX * 2
+        implicitHeight: 160
         radius: Theme.radiusXL
         color: BarMetrics.popupFill
         border.width: 1
         border.color: Theme.borderSubtle
+        opacity: motion.opacityValue
+        transform: [
+            Scale {
+                origin.x: card.width / 2
+                origin.y: win.isBottom ? card.height : 0
+                xScale: Math.max(0.0, motion.scaleValue)
+                yScale: Math.max(0.0, motion.scaleValue)
+            },
+            Translate {
+                y: motion.translateY
+            }
+        ]
 
         HoverHandler {
+            enabled: win.isOpen
             onHoveredChanged: {
                 if (hovered) PopupState.hoverEnterPopup("media");
                 else PopupState.hoverLeavePopup("media");
@@ -167,7 +205,7 @@ PanelWindow {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            anchors.margins: 14
+            anchors.margins: 16
             width: height
             radius: Theme.radiusM
             color: Theme.surfaceContainerHigh
@@ -178,7 +216,7 @@ PanelWindow {
                 text: "󰝚"
                 color: Theme.textMuted
                 font.family: Theme.fontMono
-                font.pixelSize: 34
+                font.pixelSize: 42
             }
 
             Image {
@@ -195,9 +233,9 @@ PanelWindow {
         // Right content area
         Item {
             anchors.left: artBox.right
-            anchors.leftMargin: 14
+            anchors.leftMargin: 16
             anchors.right: parent.right
-            anchors.rightMargin: 14
+            anchors.rightMargin: 16
             anchors.top: artBox.top
             anchors.bottom: artBox.bottom
 
@@ -208,21 +246,21 @@ PanelWindow {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 anchors.bottom: controlsRow.top
-                anchors.bottomMargin: 6
+                anchors.bottomMargin: 8
 
                 Column {
                     anchors.left: parent.left
                     anchors.right: playBtn.left
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
-                    spacing: 2
+                    spacing: 3
 
                     Text {
                         width: parent.width
                         text: win.trackTitle
                         color: Theme.surfaceText
                         font.family: Theme.fontSans
-                        font.pixelSize: 15
+                        font.pixelSize: 17
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
                         maximumLineCount: 1
@@ -234,7 +272,7 @@ PanelWindow {
                         text: win.trackArtist
                         color: Theme.surfaceVariantText
                         font.family: Theme.fontSans
-                        font.pixelSize: 12
+                        font.pixelSize: 14
                         font.weight: Font.Normal
                         elide: Text.ElideRight
                         maximumLineCount: 1
@@ -243,13 +281,13 @@ PanelWindow {
                     Text {
                         width: parent.width
                         visible: win.trackLength > 0 || win.effectivePosition > 0
-                        topPadding: 4
+                        topPadding: 5
                         text: win.trackLength > 0
                             ? `${win.formatTime(win.effectivePosition)} / ${win.formatTime(win.trackLength)}`
                             : win.formatTime(win.effectivePosition)
                         color: Theme.surfaceVariantText
                         font.family: Theme.fontSans
-                        font.pixelSize: 12
+                        font.pixelSize: 13
                         font.weight: Font.Medium
                     }
                 }
@@ -258,9 +296,9 @@ PanelWindow {
                     id: playBtn
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 44
-                    height: 44
-                    radius: win.isPlaying ? 14 : 22
+                    width: 50
+                    height: 50
+                    radius: win.isPlaying ? 16 : 25
                     color: playMouse.containsMouse
                         ? Theme.primary
                         : Theme.withAlpha(Theme.primary, 0.82)
@@ -283,7 +321,7 @@ PanelWindow {
                         text: win.isPlaying ? "󰏤" : "󰐊"
                         color: Theme.primaryText
                         font.family: Theme.fontMono
-                        font.pixelSize: 20
+                        font.pixelSize: 23
                     }
 
                     MouseArea {
@@ -305,14 +343,14 @@ PanelWindow {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                height: 26
+                height: 30
 
                 Rectangle {
                     id: prevBtn
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 24
-                    height: 24
+                    width: 28
+                    height: 28
                     radius: Theme.pillRadius
                     color: prevMouse.containsMouse && win.player && win.player.canGoPrevious
                         ? Theme.withAlpha(Theme.surfaceContainerHighest, 0.7)
@@ -325,7 +363,7 @@ PanelWindow {
                             ? Theme.surfaceVariantText
                             : Theme.withAlpha(Theme.surfaceVariantText, 0.35)
                         font.family: Theme.fontMono
-                        font.pixelSize: 16
+                        font.pixelSize: 18
                     }
 
                     MouseArea {
@@ -344,10 +382,10 @@ PanelWindow {
                     id: seekBar
                     anchors.left: prevBtn.right
                     anchors.right: nextBtn.left
-                    anchors.leftMargin: 6
-                    anchors.rightMargin: 6
+                    anchors.leftMargin: 8
+                    anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
-                    height: 24
+                    height: 26
 
                     Canvas {
                         id: progressCanvas
@@ -418,7 +456,7 @@ PanelWindow {
 
                             // Vertical rounded thumb handle
                             const thumbW = 3.2;
-                            const thumbH = 18;
+                            const thumbH = 20;
                             const tx = thumbX - thumbW / 2;
                             const ty = cy - thumbH / 2;
                             const tr = thumbW / 2;
@@ -476,8 +514,8 @@ PanelWindow {
                     id: nextBtn
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 24
-                    height: 24
+                    width: 28
+                    height: 28
                     radius: Theme.pillRadius
                     color: nextMouse.containsMouse && win.player && win.player.canGoNext
                         ? Theme.withAlpha(Theme.surfaceContainerHighest, 0.7)
@@ -490,7 +528,7 @@ PanelWindow {
                             ? Theme.surfaceVariantText
                             : Theme.withAlpha(Theme.surfaceVariantText, 0.35)
                         font.family: Theme.fontMono
-                        font.pixelSize: 16
+                        font.pixelSize: 18
                     }
 
                     MouseArea {

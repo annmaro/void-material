@@ -9,5 +9,5 @@ if [ -n "$WALL_PATH" ] && [ -f "$WALL_PATH" ]; then
     if [ ! -x "$SET_THEME" ] && command -v set-theme >/dev/null 2>&1; then
         SET_THEME="$(command -v set-theme)"
     fi
-    exec "$SET_THEME" "$WALL_PATH"
+    exec "$SET_THEME" --no-apply "$WALL_PATH"
 fi

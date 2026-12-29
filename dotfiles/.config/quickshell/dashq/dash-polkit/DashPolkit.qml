@@ -1,9 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.Polkit
 import Quickshell.Wayland
 import Quickshell.Widgets
+import "../Common" as Common
 
 Item {
     id: root
@@ -23,6 +25,14 @@ Item {
 
     readonly property var activeFlow: polkitAgent.flow
     readonly property bool dialogVisible: root.preview || (polkitAgent.isActive && activeFlow !== null)
+    readonly property string currentUser: Quickshell.env("USER") || ""
+    readonly property bool showUserFace: Common.Paths.faceUrl !== ""
+        && root.currentIdentityLabel() === root.currentUser
+
+    onDialogVisibleChanged: {
+        if (dialogVisible)
+            Common.Paths.refreshFace();
+    }
 
     readonly property string displayTitle: "Authentication Required"
     readonly property string displayMessage: {
@@ -612,8 +622,35 @@ Item {
                                         radius: Theme.pillRadius
                                         color: Theme.badgeBg
 
+                                        Image {
+                                            id: polkitAvatarImg
+                                            anchors.fill: parent
+                                            fillMode: Image.PreserveAspectCrop
+                                            source: root.showUserFace ? Common.Paths.faceUrl : ""
+                                            visible: false
+                                            asynchronous: true
+                                            cache: false
+                                        }
+
+                                        Rectangle {
+                                            id: polkitAvatarMask
+                                            anchors.fill: polkitAvatarImg
+                                            radius: width / 2
+                                            visible: false
+                                            layer.enabled: true
+                                        }
+
+                                        MultiEffect {
+                                            anchors.fill: polkitAvatarImg
+                                            source: polkitAvatarImg
+                                            visible: root.showUserFace && polkitAvatarImg.status === Image.Ready
+                                            maskEnabled: true
+                                            maskSource: polkitAvatarMask
+                                        }
+
                                         Text {
                                             anchors.centerIn: parent
+                                            visible: !(root.showUserFace && polkitAvatarImg.status === Image.Ready)
                                             text: root.currentIdentityLabel().charAt(0).toUpperCase()
                                             color: Theme.accent
                                             font.family: Theme.fontSans

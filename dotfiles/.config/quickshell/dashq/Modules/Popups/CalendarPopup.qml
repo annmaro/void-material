@@ -14,7 +14,17 @@ PanelWindow {
     property int viewMonth: new Date().getMonth() // 0-11
     property date today: new Date()
 
-    visible: isOpen
+    readonly property int padX: 16
+    readonly property int padTop: 18
+    readonly property int padBottom: 24
+
+    PopupMotion {
+        id: motion
+        open: win.isOpen
+        isBottom: win.isBottom
+    }
+
+    visible: motion.windowVisible
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
 
@@ -28,12 +38,12 @@ PanelWindow {
     }
 
     margins {
-        top: !isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        bottom: isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
+        top: !isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padTop) : 0
+        bottom: isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padBottom) : 0
     }
 
-    implicitWidth: 380
-    implicitHeight: card.implicitHeight
+    implicitWidth: 380 + padX * 2
+    implicitHeight: card.implicitHeight + padTop + padBottom
 
     onIsOpenChanged: {
         if (isOpen) {
@@ -103,14 +113,29 @@ PanelWindow {
 
     Rectangle {
         id: card
-        width: parent.width
+        x: win.padX
+        y: win.padTop
+        width: parent.width - win.padX * 2
         implicitHeight: body.implicitHeight + 40
         radius: Theme.radiusXL
         color: BarMetrics.popupFill
         border.width: 1
         border.color: Theme.borderSubtle
+        opacity: motion.opacityValue
+        transform: [
+            Scale {
+                origin.x: card.width / 2
+                origin.y: win.isBottom ? card.height : 0
+                xScale: Math.max(0.0, motion.scaleValue)
+                yScale: Math.max(0.0, motion.scaleValue)
+            },
+            Translate {
+                y: motion.translateY
+            }
+        ]
 
         HoverHandler {
+            enabled: win.isOpen
             onHoveredChanged: {
                 if (hovered) PopupState.hoverEnterPopup("clock");
                 else PopupState.hoverLeavePopup("clock");

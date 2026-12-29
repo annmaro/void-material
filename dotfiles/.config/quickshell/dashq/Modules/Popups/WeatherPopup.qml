@@ -14,7 +14,17 @@ PanelWindow {
     readonly property color primaryAccent: Qt.color(WeatherService.colorPrimary)
     readonly property color moonAccent: Qt.color(WeatherService.weatherColors.clear_night)
 
-    visible: isOpen
+    readonly property int padX: 16
+    readonly property int padTop: 18
+    readonly property int padBottom: 24
+
+    PopupMotion {
+        id: motion
+        open: win.isOpen
+        isBottom: win.isBottom
+    }
+
+    visible: motion.windowVisible
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
 
@@ -25,11 +35,12 @@ PanelWindow {
     readonly property real screenW: win.screen ? win.screen.width : 0
     readonly property real edgePad: BarMetrics.floating ? BarMetrics.outerMargin : 8
     readonly property real anchorCenterX: PopupState.anchorX("weather")
+    readonly property real cardWidth: 468
     readonly property real targetLeft: {
         if (anchorCenterX < 0)
-            return screenW > 0 ? Math.max(edgePad, screenW - implicitWidth - edgePad) : edgePad;
-        const ideal = anchorCenterX - implicitWidth / 2;
-        const maxLeft = screenW > 0 ? Math.max(edgePad, screenW - implicitWidth - edgePad) : ideal;
+            return screenW > 0 ? Math.max(edgePad, screenW - cardWidth - edgePad) : edgePad;
+        const ideal = anchorCenterX - cardWidth / 2;
+        const maxLeft = screenW > 0 ? Math.max(edgePad, screenW - cardWidth - edgePad) : ideal;
         return Math.round(Math.max(edgePad, Math.min(ideal, maxLeft)));
     }
 
@@ -40,24 +51,39 @@ PanelWindow {
     }
 
     margins {
-        top: !isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        bottom: isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        left: targetLeft
+        top: !isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padTop) : 0
+        bottom: isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padBottom) : 0
+        left: Math.max(0, targetLeft - padX)
     }
 
-    implicitWidth: 468
-    implicitHeight: card.implicitHeight
+    implicitWidth: cardWidth + padX * 2
+    implicitHeight: card.implicitHeight + padTop + padBottom
 
     Rectangle {
         id: card
-        width: parent.width
+        x: win.padX
+        y: win.padTop
+        width: parent.width - win.padX * 2
         implicitHeight: body.implicitHeight + 32
         radius: Theme.radiusXL
         color: BarMetrics.popupFill
         border.width: 1
         border.color: Theme.borderSubtle
+        opacity: motion.opacityValue
+        transform: [
+            Scale {
+                origin.x: card.width / 2
+                origin.y: win.isBottom ? card.height : 0
+                xScale: Math.max(0.0, motion.scaleValue)
+                yScale: Math.max(0.0, motion.scaleValue)
+            },
+            Translate {
+                y: motion.translateY
+            }
+        ]
 
         HoverHandler {
+            enabled: win.isOpen
             onHoveredChanged: {
                 if (hovered) PopupState.hoverEnterPopup("weather");
                 else PopupState.hoverLeavePopup("weather");

@@ -20,6 +20,8 @@ Singleton {
         const target = wallpaperPath ? Paths.expandTilde(String(wallpaperPath)) : SessionData.wallpaperPath;
         if (!target || target.length === 0)
             return;
+        if (/\.(mp4|webm|mkv|mov)$/i.test(target))
+            return;
         _pendingRequest = {
             wallpaper: target,
             mode: (isLightMode !== undefined ? isLightMode : SessionData.isLightMode) ? "light" : "dark"
@@ -110,9 +112,13 @@ Singleton {
     Connections {
         target: SessionData
         function onWallpaperPathChanged() {
+            if (SessionData._loading)
+                return;
             root.regenerate();
         }
         function onIsLightModeChanged() {
+            if (SessionData._loading)
+                return;
             root.regenerate();
         }
     }

@@ -19,7 +19,18 @@ PanelWindow {
     property bool hasBacklight: false
     property int brightnessPct: 100
 
-    visible: isOpen
+    readonly property int padLeft: 18
+    readonly property int padRight: 4
+    readonly property int padTop: 18
+    readonly property int padBottom: 24
+
+    PopupMotion {
+        id: motion
+        open: win.isOpen
+        isBottom: win.isBottom
+    }
+
+    visible: motion.windowVisible
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
 
@@ -34,13 +45,13 @@ PanelWindow {
     }
 
     margins {
-        top: !isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        bottom: isBottom ? BarMetrics.barHeight + BarMetrics.outerMargin + 6 : 0
-        right: BarMetrics.floating ? BarMetrics.outerMargin : 8
+        top: !isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padTop) : 0
+        bottom: isBottom ? Math.max(0, BarMetrics.barHeight + BarMetrics.outerMargin + 6 - padBottom) : 0
+        right: Math.max(0, (BarMetrics.floating ? BarMetrics.outerMargin : 8) - padRight)
     }
 
-    implicitWidth: 280
-    implicitHeight: card.implicitHeight
+    implicitWidth: 280 + padLeft + padRight
+    implicitHeight: card.implicitHeight + padTop + padBottom
 
     PwObjectTracker {
         objects: win.sink ? [win.sink] : []
@@ -106,14 +117,29 @@ PanelWindow {
 
     Rectangle {
         id: card
-        width: parent.width
+        x: win.padLeft
+        y: win.padTop
+        width: parent.width - win.padLeft - win.padRight
         implicitHeight: body.implicitHeight + 32
         radius: Theme.radiusXL
         color: BarMetrics.popupFill
         border.width: 1
         border.color: Theme.borderSubtle
+        opacity: motion.opacityValue
+        transform: [
+            Scale {
+                origin.x: card.width
+                origin.y: win.isBottom ? card.height : 0
+                xScale: Math.max(0.0, motion.scaleValue)
+                yScale: Math.max(0.0, motion.scaleValue)
+            },
+            Translate {
+                y: motion.translateY
+            }
+        ]
 
         HoverHandler {
+            enabled: win.isOpen
             onHoveredChanged: {
                 if (hovered) PopupState.hoverEnterPopup("controls");
                 else PopupState.hoverLeavePopup("controls");

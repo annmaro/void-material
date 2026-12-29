@@ -1,5 +1,6 @@
 module Popups
 PopupHost 1.0 PopupHost.qml
+PopupMotion 1.0 PopupMotion.qml
 CalendarPopup 1.0 CalendarPopup.qml
 MediaPopup 1.0 MediaPopup.qml
 WeatherPopup 1.0 WeatherPopup.qml

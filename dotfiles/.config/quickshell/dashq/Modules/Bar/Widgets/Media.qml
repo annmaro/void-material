@@ -6,6 +6,14 @@ import ".."
 BarPill {
     id: root
 
+    function isMpd(p) {
+        if (!p)
+            return false;
+        const id = (p.identity || "").toLowerCase();
+        const bus = (p.dbusName || "").toLowerCase();
+        return bus.indexOf("mpd") !== -1 || id.indexOf("music player daemon") !== -1 || id === "mpd";
+    }
+
     readonly property var player: {
         const list = Mpris.players.values;
         if (!list || list.length === 0)
@@ -14,7 +22,11 @@ BarPill {
             if (list[i].isPlaying)
                 return list[i];
         }
-        return list[0];
+        for (let i = 0; i < list.length; i++) {
+            if (!isMpd(list[i]))
+                return list[i];
+        }
+        return null;
     }
 
     readonly property string trackLabel: {
