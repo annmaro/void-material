@@ -23,7 +23,8 @@
 
 A Void Linux desktop configuration built around **runit**, the **Mango** Wayland compositor (**mangowm**), and **DashQ** (a Quickshell-based desktop shell) with end-to-end **Matugen dynamic theming**, custom **xbps-src** templates, **Btrfs/Snapper** rollbacks, and an optional custom **zen-kernel** build.
 
-Ported from [nixri](https://github.com/annmaro/nixri) to keep dotfiles, system configs, custom package templates, kernel config, and bootstrap scripts cleanly organized and reproducible on Void Linux.
+Check out [void-docs](https://annmaro.github.io/void-docs/) for the full step-by-step guide.
+
 
 ## Screenshots
 
